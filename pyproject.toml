@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cellcircuit"
+version = "0.1.0"
+description = "Python translation of Adler/Zhou two-cell-circuit Mathematica notebooks, with an L-S-P three-cell expansion framework."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "miriadler.lab" }]
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-xdist>=3"]
+dashboard = ["streamlit>=1.30", "altair>=5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

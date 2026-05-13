@@ -1,0 +1,60 @@
+Metadata-Version: 2.4
+Name: cellcircuit
+Version: 0.1.0
+Summary: Python translation of Adler/Zhou two-cell-circuit Mathematica notebooks, with an L-S-P three-cell expansion framework.
+Author: miriadler.lab
+License: MIT
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: numpy>=1.24
+Requires-Dist: scipy>=1.11
+Requires-Dist: matplotlib>=3.7
+Provides-Extra: dev
+Requires-Dist: pytest>=7; extra == "dev"
+Requires-Dist: pytest-xdist>=3; extra == "dev"
+Provides-Extra: dashboard
+Requires-Dist: streamlit>=1.30; extra == "dashboard"
+Requires-Dist: altair>=5; extra == "dashboard"
+
+# cellcircuit
+
+Python translation of the two Wolfram Mathematica notebooks in this repo:
+
+- `Figures of Adler et al.nb` — dimensionless two-cell quasi-steady-state circuit.
+- `Figures of Zhou et al Cell 2018.nb` — dimensional macrophage–fibroblast model.
+
+Plus a three-cell **L-S-P** expansion framework (Labile / Stable / Permanent
+cell archetypes) and combinatorial topology screening.
+
+## Install
+
+```bash
+pip install -e .
+```
+
+Apple Silicon: scipy ≥ 1.11 and numpy ≥ 1.24 ship native arm64 wheels — no extra steps.
+
+## Layout
+
+```
+src/cellcircuit/
+  core/         ODE RHS functions, parameter dataclasses, QSS solver
+  analysis/     fixed points, Jacobian, stability classification, screening
+  viz/          phase portraits, faceted grids (decoupled from math)
+  lsp/          three-cell L-S-P framework
+  topologies/   combinatorial topology enumerator
+examples/       reproductions of Adler 1E/1F/S1/2C/3B/4C/4E, Zhou 5B/5D/5F, plus L-S-P demo
+tests/          unit tests
+```
+
+The math engine never imports from `viz/` or `lsp/` so the core is dashboard-safe.
+
+## Run figure reproductions
+
+```bash
+python examples/adler_fig1e_phase.py
+python examples/zhou_fig5b.py
+python examples/lsp_demo.py
+```
+
+Output PNGs land in `examples/output/`.

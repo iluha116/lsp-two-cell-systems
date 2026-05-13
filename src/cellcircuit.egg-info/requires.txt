@@ -1,0 +1,11 @@
+numpy>=1.24
+scipy>=1.11
+matplotlib>=3.7
+
+[dashboard]
+streamlit>=1.30
+altair>=5
+
+[dev]
+pytest>=7
+pytest-xdist>=3

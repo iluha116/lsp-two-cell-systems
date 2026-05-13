@@ -1,0 +1,29 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="Eslint" enabled="true" level="WARNING" enabled_by_default="true" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="joblib" />
+          <option value="numba" />
+          <option value="matplotlib" />
+          <option value="pyqt" />
+          <option value="seaborn" />
+          <option value="scanpy" />
+          <option value="statsmodels" />
+          <option value="anndata" />
+          <option value="pandas" />
+          <option value="scipy" />
+          <option value="scikit-learn" />
+          <option value="threadpoolctl" />
+          <option value="pyamg" />
+          <option value="python-igraph" />
+          <option value="altair" />
+          <option value="altair_saver" />
+          <option value="pareto-interactions-py" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>
