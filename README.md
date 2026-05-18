@@ -8,6 +8,35 @@ Python translation of the two Wolfram Mathematica notebooks in this repo:
 Plus a three-cell **L-S-P** expansion framework (Labile / Stable / Permanent
 cell archetypes) and combinatorial topology screening.
 
+The equations are:
+Cell Dynamics Equations
+$$\frac{dX_{1}}{dt}=X_{1}\left(\lambda_{1}h(C_{21})\left(1-\frac{X_{1}}{K}\right)-\mu_{1}\right)$$
+$$\frac{dX_{2}}{dt}=X_{2}(\lambda_{2}h(C_{12})-\mu_{2})$$
+Growth Factor Dynamics Equations
+$$\frac{dC_{12}}{dt}=\beta_{12}X_{1}-\alpha_{12}X_{2}h(C_{12})-\gamma C_{12}$$
+$$\frac{dC_{21}}{dt}=\beta_{21}X_{2}\frac{k_{12}}{k_{12}+C_{12}}+\beta_{11}X_{1}-\alpha_{21}X_{1}h(C_{21})-\gamma C_{21}$$
+Variable and Parameter Definitions:$X_{1}$: 
+Concentration of cell type 1 (Fibroblasts, FB).
+- $X_{2}$: Concentration of cell type 2 (Macrophages, MP).
+- $C_{12}$: Concentration of growth factor CSF1 (secreted by $X_{1}$ to act on $X_{2}$).
+- $C_{21}$: Concentration of growth factor PDGF (secreted by $X_{2}$ to act on $X_{1}$).
+- $\lambda_{1}, \lambda_{2}$: Maximal proliferation rates of cell types $X_{1}$ and $X_{2}$ respectively.
+- $\mu_{1}, \mu_{2}$: Removal/death rates of cell types $X_{1}$ and $X_{2}$ respectively.
+- $K$: Carrying capacity at which the proliferation rate of $X_{1}$ drops to zero.
+- $\beta_{12}$: Secretion rate of growth factor $C_{12}$ by $X_{1}$ cells.
+- $\beta_{21}$: Secretion rate of growth factor $C_{21}$ by $X_{2}$ cells.
+- $\beta_{11}$: Autocrine secretion rate of growth factor $C_{21}$ by $X_{1}$ cells.
+- $\alpha_{12}$: Endocytosis rate of growth factor $C_{12}$ by $X_{2}$ cells.
+- $\alpha_{21}$: Endocytosis rate of growth factor $C_{21}$ by $X_{1}$ cells.
+- $\gamma$: Degradation/diffusion rate of the growth factors.
+- $k_{12}$: Halfway binding affinity point for the cross-regulation/inhibitory effect of CSF1.
+- $h(C_{ij})$: Michaelis-Menten-like function representing ligand-receptor binding affinity, defined textually as:
+  $$h(C_{ij})=\frac{C_{ij}}{C_{ij}+k_{ij}}$$Where $k_{ij}$ is the halfway binding affinity effect point 
+2. Generalized Framework for All 144 Topologies of S-S To analytically screen all 144 potential structural topologies of two-cell interactions, the growth factor equations were generalized using interaction signs. The cell dynamics remain equivalent to the primary equations.
+$$\frac{dC_{12}}{dt}=\beta_{12}X_{1}\left(1-\frac{1}{2}\theta(1+\theta)+\theta h(C_{21})\right)+\beta_{22}X_{2}-\alpha_{12}X_{2}h(C_{12})-\gamma C_{12}$$
+$$\frac{dC_{21}}{dt}=\beta_{21}X_{2}\left(1-\frac{1}{2}\omega(1+\omega)+\omega h(C_{12})\right)+\beta_{11}X_{1}-\alpha_{21}X_{1}h(C_{21})-\gamma C_{21}$$
+3. Labile-labile:
+  
 ## Install
 
 ```bash
