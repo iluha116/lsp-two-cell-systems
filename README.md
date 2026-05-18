@@ -36,7 +36,14 @@ Concentration of cell type 1 (Fibroblasts, FB).
 $$\frac{dC_{12}}{dt}=\beta_{12}X_{1}\left(1-\frac{1}{2}\theta(1+\theta)+\theta h(C_{21})\right)+\beta_{22}X_{2}-\alpha_{12}X_{2}h(C_{12})-\gamma C_{12}$$
 $$\frac{dC_{21}}{dt}=\beta_{21}X_{2}\left(1-\frac{1}{2}\omega(1+\omega)+\omega h(C_{12})\right)+\beta_{11}X_{1}-\alpha_{21}X_{1}h(C_{21})-\gamma C_{21}$$
 3. Labile-labile:
-  
+$$\frac{dS}{dt}=0$$
+$$\frac{dX_{1}}{dt}=S\cdot\lambda_{21}\cdot h(C_{21})-X_1\cdot\mu_{1}$$
+$$\frac{dX_{2}}{dt}=S\cdot\lambda_{12}\cdot h(C_{12})-X_2\cdot\mu_{2}$$
+In our system S is a constant number of cells.
+And the cytokines are:
+$$\frac{dC_{12}}{dt}=\beta_{12}X_{1}\left(1-\frac{1}{2}\theta(1+\theta)+\theta h(C_{21})\right)-h(C_{12})\cdot(\alpha_{12}\cdot S+\alpha'_{12}\cdot X_{2})-\gamma C_{12}$$
+$$\frac{dC_{21}}{dt}=\beta_{21}X_{2}\left(1-\frac{1}{2}\omega(1+\omega)+\omega h(C_{12})\right)-h(C_{21})\cdot(\alpha_{21}\cdot S+\alpha'_{21}\cdot X_{1})-\gamma C_{21}$$
+
 ## Install
 
 ```bash
