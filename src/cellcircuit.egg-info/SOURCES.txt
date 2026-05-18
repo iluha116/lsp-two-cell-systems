@@ -11,7 +11,6 @@ src/cellcircuit/analysis/fixed_points.py
 src/cellcircuit/analysis/screen.py
 src/cellcircuit/analysis/stability.py
 src/cellcircuit/core/__init__.py
-src/cellcircuit/core/adler.py
 src/cellcircuit/core/integrate.py
 src/cellcircuit/core/ncell.py
 src/cellcircuit/core/params.py

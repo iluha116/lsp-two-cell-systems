@@ -7,16 +7,23 @@ uses x1 ∈ [-0.02, 0.7], x2 ∈ [-0.02, 3]). Demonstrates that the dimensionles
 
 from __future__ import annotations
 
-from cellcircuit.core import AdlerParams, adler_field
+from cellcircuit.core import AdlerParams
+from cellcircuit.lsp import PairCircuit
 from cellcircuit.viz import phase_portrait
 from _common import save
-
+from cellcircuit.lsp import Stable
+import numpy as np
 
 def main():
     params = AdlerParams()  # same defaults as Adler Fig 1E
+    cell1 = Stable(lam=params.lam1)
+    cell2 = Stable(lam=params.lam2, carrying=np.inf)
+    circuit = PairCircuit(cell1, cell2, params)
 
-    ax = phase_portrait(
-        lambda a, b: adler_field(0.0, (a, b), params),
+    # 2. Wrap the class RHS method for the streamplot
+    def field_fn(x1, x2):
+        return circuit.rhs(0.0, (x1, x2))
+    ax = phase_portrait(field_fn,
         x1_range=(-0.02, 0.7), x2_range=(-0.02, 3.0), n=35,
         title="Zhou Fig 5B — dimensionless phase portrait",
     )

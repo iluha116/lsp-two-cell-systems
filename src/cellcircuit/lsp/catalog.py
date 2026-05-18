@@ -20,6 +20,8 @@ from __future__ import annotations
 
 from typing import Iterable, Iterator
 
+import numpy as np
+
 from ..core.params import AdlerParams
 from .cells import CellType, Labile, Stable, Permanent
 from .pair import PairCircuit
@@ -27,8 +29,15 @@ from .pair import PairCircuit
 
 def _make_factory(cls1, cls2):
     """Return a zero-arg factory producing fresh instances of (cls1, cls2)."""
+
     def factory() -> tuple[CellType, CellType]:
-        return cls1(), cls2()
+        c1 = cls1()
+        c2 = cls2()
+        if isinstance(c2, Stable):
+            c2.carrying = np.inf
+
+        return c1, c2
+
     return factory
 
 

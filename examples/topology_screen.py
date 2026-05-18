@@ -8,51 +8,74 @@ This is the screening pipeline you described: a systematic loop to identify
 which topologies lead to stable phase diagrams across the cell-type pairs.
 """
 
-from __future__ import annotations
+import numpy as np
+import matplotlib.pyplot as plt
+from collections import Counter
 
-from collections import Counter, defaultdict
-
-from cellcircuit.core import AdlerParams
+from cellcircuit.core import AdlerParams, sample_plausible_parameters
 from cellcircuit.lsp import CATALOG, PairCircuit
 from cellcircuit.analysis import find_fixed_points, classify
 from cellcircuit.topologies import enumerate_topologies
+from _common import save
+import matplotlib.patches as patches
+
+from topologies import plot_topology_grid
 
 
-def screen_one_pair(pair_name: str, factory, base: AdlerParams) -> Counter:
-    """Run the 144-topology sweep for one cell-type pair. Returns a regime
-    counter."""
-    counter: Counter = Counter()
+def screen_one_pair_dual_robustness(pair_name: str, factory, base: AdlerParams, n_samples: int = 50) -> list:
+    """Tracks both ON and ON-OFF hits for all topologies."""
     cell1, cell2 = factory()
+    results = []
+
+    # We yield the spec along with the results so we know exactly how to draw it later
     for spec in enumerate_topologies(base):
-        circuit = PairCircuit(cell1=cell1, cell2=cell2, params=spec.params)
-        try:
-            fps = find_fixed_points(circuit.rhs,
-                                    bounds=((0.0, 1.5), (0.0, 4.0)),
-                                    n_grid=5)
-            _reports, regime = classify(circuit.rhs, fps)
-        except Exception:
-            regime = "ERROR"
-        counter[regime] += 1
-    return counter
+        on_off_hits = 0
+        on_hits = 0
+
+        for _ in range(n_samples):
+            test_params = sample_plausible_parameters(spec.params)
+            circuit = PairCircuit(cell1=cell1, cell2=cell2, params=test_params)
+
+            try:
+                fps = find_fixed_points(circuit.rhs,
+                                        bounds=((0.0, 2.0), (0.0, 25.0)),
+                                        n_grid=8)
+                _reports, regime = classify(circuit.rhs, fps)
+            except Exception:
+                regime = "ERROR"
+
+            if regime == "ON-OFF":
+                on_off_hits += 1
+            elif regime == "ON":
+                on_hits += 1
+
+        results.append({
+            "spec": spec,
+            "on_off_hits": on_off_hits,
+            "on_hits": on_hits,
+            "samples": n_samples
+        })
+
+    return results
+
+
+
 
 
 def main():
     base = AdlerParams()
-    table: dict[str, Counter] = {}
+    n_samples = 50
+    factory = CATALOG["SS"]
 
-    for pair_name, factory in CATALOG.items():
-        print(f"Screening pair {pair_name} ...", flush=True)
-        table[pair_name] = screen_one_pair(pair_name, factory, base)
+    print(f"Screening pair SS across 144 topologies ({n_samples} samples each) ...")
+    print("This will take a few minutes. Computing...")
 
-    # Print the result table.
-    regimes = sorted({r for c in table.values() for r in c})
-    header = "pair  " + "  ".join(f"{r:>10s}" for r in regimes)
-    print()
-    print(header)
-    print("-" * len(header))
-    for pair, counter in table.items():
-        row = f"{pair:>4s}  " + "  ".join(f"{counter.get(r, 0):>10d}" for r in regimes)
-        print(row)
+    results = screen_one_pair_dual_robustness("SS", factory, base, n_samples)
+
+    print("Screening complete. Drawing the 12x12 visual matrix...")
+    fig = plot_topology_grid(results, n_samples)
+    path = save(fig, "topology_144_grid_nx")
+    print(f"\nGrid saved to: {path}")
 
 
 if __name__ == "__main__":

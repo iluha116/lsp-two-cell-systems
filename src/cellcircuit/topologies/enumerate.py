@@ -25,7 +25,7 @@ from enum import IntEnum
 from itertools import product
 from typing import Iterator
 
-from ..core.params import AdlerParams
+from core import AdlerParams
 
 
 class InteractionSign(IntEnum):

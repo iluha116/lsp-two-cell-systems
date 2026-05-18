@@ -20,9 +20,6 @@ so plain Picard iteration converges in ~10–30 steps to ``rtol`` ~ 1e-10.
 from __future__ import annotations
 
 import numpy as np
-from numpy.typing import NDArray
-
-from .params import AdlerParams
 
 
 def positive_root(b: float, c: float) -> float:
@@ -45,78 +42,6 @@ def positive_root(b: float, c: float) -> float:
         return 2.0 * c / (disc + b)
 
 
-def _feedback_factor(c: float, exponent: float) -> float:
+def feedback_factor(c: float, exponent: float) -> float:
     """Compute ``1 + e·c/(1+c) − ½e(1+e)`` — the Adler cooperativity term."""
     return 1.0 + exponent * c / (1.0 + c) - 0.5 * exponent * (1.0 + exponent)
-
-
-def solve_qss(
-    x1: float,
-    x2: float,
-    params: AdlerParams,
-    *,
-    c12_init: float = 1.0,
-    c21_init: float = 1.0,
-    tol: float = 1e-10,
-    max_iter: int = 200,
-) -> tuple[float, float]:
-    """Solve the QSS system for ``(c12, c21)`` at the operating point ``(x1, x2)``.
-
-    Returns ``(c12, c21)``. Both are guaranteed ≥ 0. Raises
-    :class:`RuntimeError` if Picard iteration fails to converge — that
-    indicates the model is outside its physical regime (negative populations,
-    nonsense parameters) and the caller should investigate.
-    """
-    if x1 < 0.0 or x2 < 0.0:
-        # Outside the physical orthant. Return clamped zero — callers using
-        # this for streamplot grids may pass slightly negative grid coords.
-        x1 = max(x1, 0.0)
-        x2 = max(x2, 0.0)
-
-    c12 = c12_init
-    c21 = c21_init
-    omega = params.omega
-    theta = params.theta
-    a12 = params.alpha12
-    a21 = params.alpha21
-    b11 = params.beta11
-    b12 = params.beta12
-
-    for _ in range(max_iter):
-        c12_prev, c21_prev = c12, c21
-
-        R1 = x2 * _feedback_factor(c12, omega) + b11 * x1
-        c21 = positive_root(b=1.0 + a21 * x1 - R1, c=max(R1, 0.0))
-
-        R2 = b12 * x1 * _feedback_factor(c21, theta)
-        c12 = positive_root(b=1.0 + a12 * x2 - R2, c=max(R2, 0.0))
-
-        if (abs(c12 - c12_prev) < tol * (1.0 + abs(c12))
-                and abs(c21 - c21_prev) < tol * (1.0 + abs(c21))):
-            return c12, c21
-
-    raise RuntimeError(
-        f"QSS Picard iteration failed to converge at x1={x1}, x2={x2}, "
-        f"params={params}"
-    )
-
-
-def solve_qss_grid(
-    x1_grid: NDArray[np.float64],
-    x2_grid: NDArray[np.float64],
-    params: AdlerParams,
-) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
-    """Vectorised wrapper around :func:`solve_qss` over a 2-D grid.
-
-    ``x1_grid`` and ``x2_grid`` must be broadcast-compatible (typically
-    output of ``np.meshgrid``). Returns ``(c12_arr, c21_arr)`` shaped like
-    the inputs. Loops in Python — for the ~50×50 grids used in StreamPlot
-    this is plenty fast (sub-second).
-    """
-    flat1 = np.ravel(x1_grid)
-    flat2 = np.ravel(x2_grid)
-    c12_out = np.empty_like(flat1)
-    c21_out = np.empty_like(flat1)
-    for i, (a, b) in enumerate(zip(flat1, flat2)):
-        c12_out[i], c21_out[i] = solve_qss(float(a), float(b), params)
-    return c12_out.reshape(x1_grid.shape), c21_out.reshape(x1_grid.shape)

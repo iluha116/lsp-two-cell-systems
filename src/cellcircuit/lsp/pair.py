@@ -33,7 +33,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from ..core.params import AdlerParams
-from ..core.qss import positive_root, _feedback_factor
+from ..core.qss import positive_root, feedback_factor
 from .cells import CellType
 
 
@@ -68,12 +68,12 @@ class PairCircuit:
             # c21 balance: x2 secretes onto c21 with the ω-modulated factor,
             # plus x1 has an autocrine term s11.
             s11 = self.cell1.secretion(x1, c21) * p.beta11
-            R1 = x2 * _feedback_factor(c12, p.omega) + s11
+            R1 = x2 * feedback_factor(c12, p.omega) + s11
             c21 = positive_root(b=1.0 + p.alpha21 * x1 - R1, c=max(R1, 0.0))
 
             # c12 balance: x1 secretes onto c12 with the θ-modulated factor.
             s12 = self.cell1.secretion(x1, c12) * p.beta12
-            R2 = _feedback_factor(c21, p.theta) * s12
+            R2 = feedback_factor(c21, p.theta) * s12
             c12 = positive_root(b=1.0 + p.alpha12 * x2 - R2, c=max(R2, 0.0))
 
             if (abs(c12 - c12_prev) < tol * (1.0 + abs(c12))

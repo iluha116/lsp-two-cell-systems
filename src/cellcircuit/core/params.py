@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, asdict, field
 from typing import Mapping
+import numpy as np
 
 
 @dataclass
@@ -120,3 +121,31 @@ class NCellParams:
             lams={"1": 10.0, "2": 10.0, "3": 10.0, "4": 10.0},
             mu=1.0,
         )
+
+
+def sample_plausible_parameters(topology_params: AdlerParams) -> AdlerParams:
+    """
+    Samples parameters from biologically plausible ranges (Table 2)
+    WHILE RESPECTING the structural 0s and signs of the topology.
+    """
+    def randomize_magnitude(val: float, log_min: float, log_max: float) -> float:
+        # CRITICAL FIX: If the connection is structurally off, keep it off!
+        if val == 0.0:
+            return 0.0
+        mag = 10.0 ** np.random.uniform(log_min, log_max)
+        return mag if val > 0 else -mag
+
+    return AdlerParams(
+        omega=topology_params.omega,
+        theta=topology_params.theta,
+        # alpha: 1 to 100
+        alpha12=randomize_magnitude(topology_params.alpha12, 0.0, 2.0),
+        alpha21=randomize_magnitude(topology_params.alpha21, 0.0, 2.0),
+        # beta: 0.1 to 10
+        beta12=randomize_magnitude(topology_params.beta12, -1.0, 1.0),
+        beta11=randomize_magnitude(topology_params.beta11, -1.0, 1.0),
+        mu=1.0,
+        # lam: 2 to 10 (always non-zero structurally)
+        lam1=np.random.uniform(2.0, 10.0),
+        lam2=np.random.uniform(2.0, 10.0),
+    )

@@ -1,11 +1,11 @@
 """Reproduce Adler Fig 3B / S4: regime-classification heatmap from a 1-D
 parameter sweep.
 
+Now implemented using the generalized L-S-P PairCircuit.
+
 Sweeps each of {α21, β12, β11} over a decade in log-space (10^p · base for
 p ∈ [-1.5, 1.5]) and classifies the steady-state regime (OFF / ON / ON-OFF /
 UNSTABLE) using the analysis layer.
-
-This is the slow figure — expect 30–60 s for the default 50-point sweep.
 """
 
 from __future__ import annotations
@@ -13,7 +13,8 @@ from __future__ import annotations
 import numpy as np
 import matplotlib.pyplot as plt
 
-from cellcircuit.core import AdlerParams, adler_field
+from cellcircuit.core import AdlerParams
+from cellcircuit.lsp import PairCircuit, Stable
 from cellcircuit.analysis import screen_parameter
 from _common import save
 
@@ -32,8 +33,15 @@ def main():
                        beta12=0.35, beta11=4.42, mu=1.0, lam1=8.0, lam2=8.0)
 
     def rhs_factory(p):
+        # 1. Build the circuit dynamically for whatever parameter set `p` the sweep is currently testing.
+        # Canonical topology: contact inhibition on x1 only.
+        cell1 = Stable(lam=p.lam1, carrying=1.0)
+        cell2 = Stable(lam=p.lam2, carrying=np.inf)
+        circuit = PairCircuit(cell1, cell2, p)
+
         def rhs(t, y, _args=None):
-            return adler_field(t, y, p)
+            # 2. Return the RHS of the newly built circuit
+            return circuit.rhs(t, y)
         return rhs
 
     exponents = np.linspace(-1.5, 1.5, 25)
