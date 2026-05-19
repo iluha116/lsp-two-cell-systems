@@ -16,11 +16,10 @@ from cellcircuit.core import AdlerParams, sample_plausible_parameters
 from cellcircuit.lsp import CATALOG, PairCircuit
 from cellcircuit.analysis import find_fixed_points, classify
 from cellcircuit.topologies import enumerate_topologies
-from _common import save
-import matplotlib.patches as patches
-
+from _common import save, get_plot_folder
+import json
 from topologies import plot_topology_grid
-
+from dataclasses import asdict
 
 def screen_one_pair_dual_robustness(pair_name: str, factory, base: AdlerParams, n_samples: int = 50) -> list:
     """Tracks both ON and ON-OFF hits for all topologies."""
@@ -50,7 +49,7 @@ def screen_one_pair_dual_robustness(pair_name: str, factory, base: AdlerParams, 
                 on_hits += 1
 
         results.append({
-            "spec": spec,
+            "spec": asdict(spec),
             "on_off_hits": on_off_hits,
             "on_hits": on_hits,
             "samples": n_samples
@@ -63,16 +62,20 @@ def screen_one_pair_dual_robustness(pair_name: str, factory, base: AdlerParams, 
 
 
 def main():
+    today_plots_folder = get_plot_folder()
     base = AdlerParams()
-    n_samples = 50
+    n_samples = 100
     factory = CATALOG["SS"]
 
     print(f"Screening pair SS across 144 topologies ({n_samples} samples each) ...")
     print("This will take a few minutes. Computing...")
-
+    results_file_name = f"{today_plots_folder}/topology_screen_results_n_{n_samples}.json"
     results = screen_one_pair_dual_robustness("SS", factory, base, n_samples)
-
+    with open(results_file_name, "w") as outfile:
+        json.dump(results, outfile, indent=4)
     print("Screening complete. Drawing the 12x12 visual matrix...")
+    with open(results_file_name, "r") as infile:
+        results = json.load(infile)
     fig = plot_topology_grid(results, n_samples)
     path = save(fig, "topology_144_grid_nx")
     print(f"\nGrid saved to: {path}")

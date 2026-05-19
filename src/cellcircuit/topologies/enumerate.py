@@ -88,16 +88,16 @@ def enumerate_topologies(
     want to expand into inhibitory variants.
     """
     b = base if base is not None else AdlerParams()
-    for omega, theta, a12, a21, b11, b12 in product(
+    for omega, theta, a12, a21, b11, b22 in product(
         omega_values, theta_values, alpha_signs, alpha_signs,
         beta_signs, beta_signs,
     ):
-        params = _build_params(omega, theta, a12, a21, b11, b12, b)
+        params = _build_params(omega, theta, a12, a21, b11, b22, b)
         descriptor = dict(omega=omega, theta=theta,
                           alpha12=a12, alpha21=a21,
-                          beta11=b11, beta12=b12)
+                          beta11=b11, beta12=b22)
         name = (f"w{int(omega):+d}_t{int(theta):+d}_"
-                f"a12{a12}_a21{a21}_b11{b11}_b12{b12}")
+                f"a12{a12}_a21{a21}_b11{b11}_b22{b22}")
         yield TopologySpec(name=name, params=params, descriptor=descriptor)
 
 
