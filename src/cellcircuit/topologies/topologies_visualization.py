@@ -128,19 +128,19 @@ def draw_circuit_networkx(ax, result):
         G.add_edge("X1", "X1", sign="activation")
 
     # Cross-Regulation (Invisible Nodes)
-    # if desc["theta"] != 0:
-    #     G.add_node("Theta")
-    #     pos["Theta"] = (0.0, 0.4)  # Routes above the cells
-    #     # C21 (from X2) goes to Theta, then Theta regulates X1
-    #     G.add_edge("X2", "Theta", sign="activation")
-    #     G.add_edge("Theta", "X1", sign="activation" if desc["theta"] == 1 else "inhibition")
-    #
-    # if desc["omega"] != 0:
-    #     G.add_node("Omega")
-    #     pos["Omega"] = (0.0, -0.4)  # Routes below the cells
-    #     # C12 (from X1) goes to Omega, then Omega regulates X2
-    #     G.add_edge("X1", "Omega", sign="activation")
-    #     G.add_edge("Omega", "X2", sign="activation" if desc["omega"] == 1 else "inhibition")
+    if desc["theta"] != 0:
+        # G.add_node("Theta")
+        # pos["Theta"] = (0.0, 0.4)  # Routes above the cells
+        # C21 (from X2) goes to Theta, then Theta regulates X1
+        # G.add_edge("CX2", "Theta", sign="activation")
+        G.add_edge("C12", "C21", sign="activation" if desc["theta"] == 1 else "inhibition")
+
+    if desc["omega"] != 0:
+        # G.add_node("Omega")
+        # pos["Omega"] = (0.0, -0.4)  # Routes below the cells
+        # C12 (from X1) goes to Omega, then Omega regulates X2
+        # G.add_edge("X1", "Omega", sign="activation")
+        G.add_edge("C21", "C12", sign="activation" if desc["omega"] == 1 else "inhibition")
 
     # 3. Draw Visible Nodes
     nx.draw_networkx_nodes(
@@ -207,7 +207,9 @@ def draw_circuit_networkx(ax, result):
     ax.set_ylim(-0.8, 0.8)
     ax.axis("off")
 
-    ax.text(0, -0.75, f"ON-OFF: {on_off}/{n_samp}\nON: {on_only}/{n_samp}",
+    ax.text(0, -0.75,
+            result["spec"]["name"],
+            # f"ON-OFF: {on_off}/{n_samp}\nON: {on_only}/{n_samp}",
             ha="center", va="bottom", size=8, family="monospace")
 
 

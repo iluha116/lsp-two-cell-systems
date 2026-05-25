@@ -71,9 +71,11 @@ class PairCircuit:
             R1 = x2 * feedback_factor(c12, p.omega) + s11
             c21 = positive_root(b=1.0 + p.alpha21 * x1 - R1, c=max(R1, 0.0))
 
-            # c12 balance: x1 secretes onto c12 with the θ-modulated factor.
+            # c12 balance: x1 secretes onto c12 with the θ-modulated factor,
+            # plus x2 has an autocrine term s22.
             s12 = self.cell1.secretion(x1, c12) * p.beta12
-            R2 = feedback_factor(c21, p.theta) * s12
+            s22 = self.cell2.secretion(x2, c12) * p.beta22
+            R2 = feedback_factor(c21, p.theta) * s12 + s22
             c12 = positive_root(b=1.0 + p.alpha12 * x2 - R2, c=max(R2, 0.0))
 
             if (abs(c12 - c12_prev) < tol * (1.0 + abs(c12))
@@ -83,7 +85,6 @@ class PairCircuit:
             f"QSS iteration failed for PairCircuit({self.cell1.label}-"
             f"{self.cell2.label}) at x1={x1}, x2={x2}"
         )
-
     # --- scipy-compatible RHS ---------------------------------------------
 
     def rhs(self, t: float, y: Sequence[float], *_) -> NDArray[np.float64]:

@@ -21,7 +21,7 @@ import json
 from topologies import plot_topology_grid
 from dataclasses import asdict
 
-def screen_one_pair_dual_robustness(pair_name: str, factory, base: AdlerParams, n_samples: int = 50) -> list:
+def screen_one_pair_dual_robustness(pair_name: str, factory, base: AdlerParams, n_samples: int = 5) -> list:
     """Tracks both ON and ON-OFF hits for all topologies."""
     cell1, cell2 = factory()
     results = []
@@ -70,10 +70,10 @@ def main():
     print(f"Screening pair SS across 144 topologies ({n_samples} samples each) ...")
     print("This will take a few minutes. Computing...")
     results_file_name = f"{today_plots_folder}/topology_screen_results_n_{n_samples}.json"
-    results = screen_one_pair_dual_robustness("SS", factory, base, n_samples)
-    with open(results_file_name, "w") as outfile:
-        json.dump(results, outfile, indent=4)
-    print("Screening complete. Drawing the 12x12 visual matrix...")
+    # results = screen_one_pair_dual_robustness("SS", factory, base, n_samples)
+    # with open(results_file_name, "w") as outfile:
+    #     json.dump(results, outfile, indent=4)
+    # print("Screening complete. Drawing the 12x12 visual matrix...")
     with open(results_file_name, "r") as infile:
         results = json.load(infile)
     fig = plot_topology_grid(results, n_samples)

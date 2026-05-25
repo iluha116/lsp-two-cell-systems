@@ -21,7 +21,7 @@ class AdlerParams:
     """Dimensionless two-cell circuit (Adler et al.).
 
     Canonical values (Fig 1E, S1, Zhou Fig 5B): ω=-1, θ=0, α21=10, α12=1,
-    β12=3.4, β11=6.8, μ=1, λ1=3.7, λ2=2.2.
+    β12=3.4, β11=6.8, β22=0, μ=1, λ1=3.7, λ2=2.2.
 
     Variables:
         omega, theta:   feedback exponents in {-1, 0, 1}; sign chosen to model
@@ -39,6 +39,7 @@ class AdlerParams:
     alpha12: float = 1.0
     beta12: float = 3.4
     beta11: float = 6.8
+    beta22: float = 0
     mu: float = 1.0
     lam1: float = 3.7
     lam2: float = 2.2
@@ -46,7 +47,7 @@ class AdlerParams:
     def as_tuple(self) -> tuple[float, ...]:
         return (
             self.omega, self.theta, self.alpha21, self.alpha12,
-            self.beta12, self.beta11, self.mu, self.lam1, self.lam2,
+            self.beta12, self.beta11, self.beta22, self.mu, self.lam1, self.lam2,
         )
 
     def to_dict(self) -> dict:
@@ -86,6 +87,37 @@ class ZhouParams:
             self.gamma, self.k12, self.k21, self.k,
             self.lam1, self.lam2, self.mu1, self.mu2,
         )
+
+
+def zhou_to_adler(z: ZhouParams) -> AdlerParams:
+    """
+    Converts dimensional Zhou parameters into dimensionless Adler parameters
+    using the dimensional analysis from Adler et al. Methods (Eqs 16-19).
+    """
+    return AdlerParams(
+        omega=-1.0,  # cross-inhibition is active
+        theta=0.0,  # no cross-inhibition on C12
+
+        # Scaling proliferation and time
+        mu=z.mu2 / z.mu1,
+        lam1=z.lam1 / z.mu1,
+        lam2=z.lam2 / z.mu2,
+
+        # Scaling secretion (beta)
+        beta12=(z.beta12 * z.k) / (z.gamma * z.k12),
+        beta11=(z.beta11 * z.k) / (z.gamma * z.k21),
+
+        # Scaling endocytosis (alpha)
+        alpha12=(z.alpha12 * z.k21) / (z.beta21 * z.k12),
+        alpha21=(z.alpha21 * z.k) / (z.gamma * z.k21),
+    )
+
+
+def scale_adler_to_zhou_coords(x1_adler, x2_adler, z: ZhouParams):
+    """Converts dimensionless cell counts back to actual cell counts."""
+    x1_real = x1_adler * z.k
+    x2_real = x2_adler * (z.gamma * z.k21) / z.beta21
+    return x1_real, x2_real
 
 
 @dataclass

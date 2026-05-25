@@ -44,7 +44,7 @@ class TopologySpec:
 
 def _build_params(omega: float, theta: float,
                   alpha12_sign: int, alpha21_sign: int,
-                  beta11_sign: int, beta12_sign: int,
+                  beta11_sign: int, beta22_sign: int,
                   base: AdlerParams) -> AdlerParams:
     """Apply sign flags to the base parameter set.
 
@@ -66,7 +66,7 @@ def _build_params(omega: float, theta: float,
         alpha21=_sign(base.alpha21, alpha21_sign),
         alpha12=_sign(base.alpha12, alpha12_sign),
         beta11=_sign(base.beta11, beta11_sign),
-        beta12=_sign(base.beta12, beta12_sign),
+        beta22=_sign(base.beta11, beta22_sign),
         mu=base.mu,
         lam1=base.lam1,
         lam2=base.lam2,
@@ -95,7 +95,7 @@ def enumerate_topologies(
         params = _build_params(omega, theta, a12, a21, b11, b22, b)
         descriptor = dict(omega=omega, theta=theta,
                           alpha12=a12, alpha21=a21,
-                          beta11=b11, beta12=b22)
+                          beta11=b11, beta22=b22)
         name = (f"w{int(omega):+d}_t{int(theta):+d}_"
                 f"a12{a12}_a21{a21}_b11{b11}_b22{b22}")
         yield TopologySpec(name=name, params=params, descriptor=descriptor)
