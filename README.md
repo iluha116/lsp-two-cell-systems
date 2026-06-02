@@ -39,11 +39,24 @@ $$\frac{dC_{21}}{dt}=\beta_{21}X_{2}\left(1-\frac{1}{2}\omega(1+\omega)+\omega h
 $$\frac{dS}{dt}=0$$
 $$\frac{dX_{1}}{dt}=S\cdot\lambda_{21}\cdot h(C_{21})-X_1\cdot\mu_{1}$$
 $$\frac{dX_{2}}{dt}=S\cdot\lambda_{12}\cdot h(C_{12})-X_2\cdot\mu_{2}$$
-In our system S is a constant number of cells.
-And the cytokines are:
-$$\frac{dC_{12}}{dt}=\beta_{12}X_{1}\left(1-\frac{1}{2}\theta(1+\theta)+\theta h(C_{21})\right)-h(C_{12})\cdot(\alpha_{12}\cdot S+\alpha'_{12}\cdot X_{2})-\gamma C_{12}$$
-$$\frac{dC_{21}}{dt}=\beta_{21}X_{2}\left(1-\frac{1}{2}\omega(1+\omega)+\omega h(C_{12})\right)-h(C_{21})\cdot(\alpha_{21}\cdot S+\alpha'_{21}\cdot X_{1})-\gamma C_{21}$$
 
+In our system S is a constant number of cells. And the cytokines are: 
+$$\frac{dC_{12}}{dt}=\beta_{12}X_{1}\left(1-\frac{1}{2}\theta(1+\theta)+\theta h(C_{21})\right)-h(C_{12})\cdot(\alpha_{12}\cdot S+\alpha'{12}\cdot X{2})-\gamma C_{12}$$
+$$\frac{dC_{21}}{dt}=\beta_{21}X_{2}\left(1-\frac{1}{2}\omega(1+\omega)+\omega h(C_{12})\right)-h(C_{21})\cdot(\alpha_{21}\cdot S+\alpha'{21}\cdot X{1})-\gamma C_{21}$$
+
+Let's define our dimensionless variables (denoted by the tilde):
+- Time: $\tilde{t} = \mu_1 t$
+- Cells: $\tilde{X}_1 = \frac{X_1}{S}$ and $\tilde{X}_2 = \frac{X_2}{S}$
+- Cytokines: $\tilde{C}_{12} = \frac{C_{12}}{k_{12}}$ and $\tilde{C}_{21} = \frac{C_{21}}{k_{21}}$
+
+If we substitute these into the cell equations, the $S$ cancels out beautifully:
+$$\frac{d\tilde{X}_1}{d\tilde{t}} = \tilde{\lambda}_1 \frac{\tilde{C}_{21}}{1+\tilde{C}_{21}} - \tilde{X}_1$$
+$$\frac{d\tilde{X}_2}{d\tilde{t}} = \tilde{\mu} \left( \tilde{\lambda}_2 \frac{\tilde{C}_{12}}{1+\tilde{C}_{12}} - \tilde{X}_2 \right)$$
+Where: $\tilde{\lambda}_1 = \frac{\lambda_{21}}{\mu_1}$, $\tilde{\lambda}_2 = \frac{\lambda_{12}}{\mu_2}$, and $\tilde{\mu} = \frac{\mu_2}{\mu_1}$.
+Now, substitute the scaling into the Cytokine equations and divide out $\gamma k_{ij}$ just like before. 
+
+Setting them to Quasi-Steady-State ($0$), we get:$$0 = \tilde{\beta}_{12}\tilde{X}_1\left(1-\frac{1}{2}\theta(1+\theta)+\theta \frac{\tilde{C}_{21}}{1+\tilde{C}_{21}}\right) - \left( \tilde{\alpha}_{12} + \tilde{\alpha}'_{12}\tilde{X}_2 \right) \frac{\tilde{C}_{12}}{1+\tilde{C}_{12}} - \tilde{C}_{12}$$$$0 = \tilde{\beta}_{21}\tilde{X}_2\left(1-\frac{1}{2}\omega(1+\omega)+\omega \frac{\tilde{C}_{12}}{1+\tilde{C}_{12}}\right) - \left( \tilde{\alpha}_{21} + \tilde{\alpha}'_{21}\tilde{X}_1 \right) \frac{\tilde{C}_{21}}{1+\tilde{C}_{21}} - \tilde{C}_{21}$$Notice what happened to the dimensionless parameters:
+- Secretion: $\tilde{\beta}_{12} = \frac{\beta_{12} S}{\gamma k_{12}}$ and $\tilde{\beta}_{21} = \frac{\beta_{21} S}{\gamma k_{21}}$ (Because we scaled $X_2$ by $S$ instead of $\beta_{21}$, $\tilde{\beta}_{21}$ survives and remains symmetric!)Stem Cell Sink: $\tilde{\alpha}_{12} = \frac{\alpha_{12} S}{\gamma k_{12}}$Differentiated Sink: $\tilde{\alpha}'_{12} = \frac{\alpha'_{12} S}{\gamma k_{12}}$
 ## Install
 
 ```bash

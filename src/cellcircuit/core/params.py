@@ -15,47 +15,73 @@ from dataclasses import dataclass, asdict, field
 from typing import Mapping
 import numpy as np
 
+from __future__ import annotations
+from dataclasses import dataclass, asdict, astuple
+from typing import Mapping, TypeVar, Type, Any
+
+# Type variable to allow from_mapping to know which subclass it is returning
+T = TypeVar('T', bound='BaseParams')
+
 
 @dataclass
-class AdlerParams:
+class BaseParams:
+    """Generic base class for all circuit parameter sets."""
+
+    def as_tuple(self) -> tuple[float, ...]:
+        """Automatically returns a tuple of all fields in the order they are defined."""
+        return astuple(self)
+
+    def to_dict(self) -> dict[str, Any]:
+        """Automatically converts the dataclass to a dictionary."""
+        return asdict(self)
+
+    @classmethod
+    def from_mapping(cls: Type[T], m: Mapping[str, float | str]) -> T:
+        """Instantiates the specific parameter class from a dictionary mapping."""
+        return cls(**{k: float(v) for k, v in m.items()})
+
+
+@dataclass
+class AdlerParams(BaseParams):
     """Dimensionless two-cell circuit (Adler et al.).
 
     Canonical values (Fig 1E, S1, Zhou Fig 5B): ω=-1, θ=0, α21=10, α12=1,
     β12=3.4, β11=6.8, β22=0, μ=1, λ1=3.7, λ2=2.2.
-
-    Variables:
-        omega, theta:   feedback exponents in {-1, 0, 1}; sign chosen to model
-                        Michaelis-suppression (ω=-1) or no feedback (0).
-        alpha12, alpha21: cross-binding constants (consumption of the
-                          complex by the receiving cell).
-        beta11, beta12: secretion: x1's autocrine on c21, x1's heterocrine on c12.
-        mu:             timescale ratio (dx2/dt is multiplied by μ).
-        lam1, lam2:     growth-rate coefficients on x1, x2.
     """
-
     omega: float = -1.0
     theta: float = 0.0
     alpha21: float = 10.0
     alpha12: float = 1.0
     beta12: float = 3.4
     beta11: float = 6.8
-    beta22: float = 0
+    beta22: float = 0.0
     mu: float = 1.0
     lam1: float = 3.7
     lam2: float = 2.2
 
-    def as_tuple(self) -> tuple[float, ...]:
-        return (
-            self.omega, self.theta, self.alpha21, self.alpha12,
-            self.beta12, self.beta11, self.beta22, self.mu, self.lam1, self.lam2,
-        )
 
-    def to_dict(self) -> dict:
-        return asdict(self)
+@dataclass
+class LLParams(BaseParams):
+    """Dimensionless parameters for the Labile-Labile Stem Cell Circuit."""
+    omega: float = -1.0
+    theta: float = -1.0
 
-    @classmethod
-    def from_mapping(cls, m: Mapping[str, float]) -> "AdlerParams":
-        return cls(**{k: float(v) for k, v in m.items()})
+    # Secretion rates
+    beta12: float = 5.0
+    beta21: float = 5.0
+
+    # Endocytosis by the Stem Cell pool (S)
+    alpha12_S: float = 1.0
+    alpha21_S: float = 1.0
+
+    # Endocytosis by the Differentiated cells (X1, X2)
+    alpha12_X: float = 10.0
+    alpha21_X: float = 10.0
+
+    # Growth and timescales
+    mu: float = 1.0
+    lam1: float = 4.0
+    lam2: float = 4.0
 
 
 @dataclass

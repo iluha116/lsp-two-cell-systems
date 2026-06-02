@@ -65,19 +65,21 @@ def main():
     today_plots_folder = get_plot_folder()
     base = AdlerParams()
     n_samples = 100
-    factory = CATALOG["SS"]
+    link = "SS"
+    # link = "LL"
+    factory = CATALOG[link]
 
     print(f"Screening pair SS across 144 topologies ({n_samples} samples each) ...")
     print("This will take a few minutes. Computing...")
     results_file_name = f"{today_plots_folder}/topology_screen_results_n_{n_samples}.json"
-    # results = screen_one_pair_dual_robustness("SS", factory, base, n_samples)
+    # results = screen_one_pair_dual_robustness(link, factory, base, n_samples)
     # with open(results_file_name, "w") as outfile:
     #     json.dump(results, outfile, indent=4)
     # print("Screening complete. Drawing the 12x12 visual matrix...")
     with open(results_file_name, "r") as infile:
         results = json.load(infile)
     fig = plot_topology_grid(results, n_samples)
-    path = save(fig, "topology_144_grid_nx")
+    path = save(fig, f"topology_144_grid_nx_{link}")
     print(f"\nGrid saved to: {path}")
 
 

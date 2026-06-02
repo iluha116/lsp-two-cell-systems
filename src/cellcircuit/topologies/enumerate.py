@@ -26,6 +26,7 @@ from itertools import product
 from typing import Iterator
 
 from core import AdlerParams
+from core.params import LLParams, BaseParams
 
 
 class InteractionSign(IntEnum):
@@ -37,15 +38,12 @@ class InteractionSign(IntEnum):
 @dataclass
 class TopologySpec:
     name: str
-    params: AdlerParams
+    params: BaseParams
     descriptor: dict   # human-readable {axis: value} mapping
     pair: str | None = None   # populated by enumerate_lsp_topologies
 
 
-def _build_params(omega: float, theta: float,
-                  alpha12_sign: int, alpha21_sign: int,
-                  beta11_sign: int, beta22_sign: int,
-                  base: AdlerParams) -> AdlerParams:
+def _sign(value: float, flag: int) -> float:
     """Apply sign flags to the base parameter set.
 
     ``+1`` keeps the magnitude, ``0`` zeros out the term, ``-1`` flips its
@@ -53,27 +51,15 @@ def _build_params(omega: float, theta: float,
     useful for exploring antagonistic / inhibitory variants but you should
     interpret the resulting trajectories with care.)
     """
-    def _sign(value: float, flag: int) -> float:
-        if flag == 0:
-            return 0.0
-        if flag < 0:
-            return -abs(value)
-        return abs(value)
-
-    return AdlerParams(
-        omega=omega,
-        theta=theta,
-        alpha21=_sign(base.alpha21, alpha21_sign),
-        alpha12=_sign(base.alpha12, alpha12_sign),
-        beta11=_sign(base.beta11, beta11_sign),
-        beta22=_sign(base.beta11, beta22_sign),
-        mu=base.mu,
-        lam1=base.lam1,
-        lam2=base.lam2,
-    )
+    if flag == 0:
+        return 0.0
+    if flag < 0:
+        return -abs(value)
+    return abs(value)
 
 
-def enumerate_topologies(
+
+def enumerate_SS_topologies(
     base: AdlerParams | None = None,
     *,
     omega_values: tuple[float, ...] = (-1.0, 0.0, 1.0),
@@ -92,7 +78,17 @@ def enumerate_topologies(
         omega_values, theta_values, alpha_signs, alpha_signs,
         beta_signs, beta_signs,
     ):
-        params = _build_params(omega, theta, a12, a21, b11, b22, b)
+        params = AdlerParams(
+            omega=omega,
+            theta=theta,
+            alpha21=_sign(base.alpha21, a21),
+            alpha12=_sign(base.alpha12, a12),
+            beta11=_sign(base.beta11, b11),
+            beta22=_sign(base.beta11, b22),
+            mu=base.mu,
+            lam1=base.lam1,
+            lam2=base.lam2,
+        )
         descriptor = dict(omega=omega, theta=theta,
                           alpha12=a12, alpha21=a21,
                           beta11=b11, beta22=b22)
@@ -100,26 +96,63 @@ def enumerate_topologies(
                 f"a12{a12}_a21{a21}_b11{b11}_b22{b22}")
         yield TopologySpec(name=name, params=params, descriptor=descriptor)
 
-
-def enumerate_lsp_topologies(
-    base: AdlerParams | None = None,
+def enumerate_LL_topologies(
+    base: LLParams | None = None,
     *,
-    pair_names: tuple[str, ...] = ("LL", "LS", "LP", "SS", "SP", "PP"),
     omega_values: tuple[float, ...] = (-1.0, 0.0, 1.0),
     theta_values: tuple[float, ...] = (-1.0, 0.0, 1.0),
     alpha_signs: tuple[int, ...] = (0, 1),
     beta_signs: tuple[int, ...] = (0, 1),
 ) -> Iterator[TopologySpec]:
-    """As :func:`enumerate_topologies`, additionally tagged by L-S-P pair name."""
-    for pair in pair_names:
-        for spec in enumerate_topologies(
-            base,
-            omega_values=omega_values, theta_values=theta_values,
-            alpha_signs=alpha_signs, beta_signs=beta_signs,
-        ):
-            yield TopologySpec(
-                name=f"{pair}::{spec.name}",
-                params=spec.params,
-                descriptor={**spec.descriptor, "pair": pair},
-                pair=pair,
-            )
+    """Yield all 2-cell topologies in the Cartesian product of the axes.
+
+    Default product size: ``3 × 3 × 2 × 2 × 2 × 2 = 144`` — the published
+    Adler screening grid. Override ``alpha_signs=(−1, 0, 1)`` etc. if you
+    want to expand into inhibitory variants.
+    """
+    b = base if base is not None else LLParams()
+    for omega, theta, a12s, a21s, a12x, a21x in product(
+        omega_values, theta_values, alpha_signs, alpha_signs,
+        alpha_signs, alpha_signs,
+    ):
+        params = LLParams(
+            omega=omega,
+            theta=theta,
+            alpha21_S=_sign(base.alpha21_S, a21s),
+            alpha12_S=_sign(base.alpha12_S, a12s),
+            alpha12_X=_sign(base.alpha12_X, a12x),
+            alpha21_X=_sign(base.alpha21_X, a21x),
+            mu=base.mu,
+            lam1=base.lam1,
+            lam2=base.lam2,
+        )
+        descriptor = dict(omega=omega, theta=theta,
+                          alpha12_s=a12s, alpha21_s=a21s,
+                          alpha12_x=a12x, alpha21_x=a21x)
+        name = (f"w{int(omega):+d}_t{int(theta):+d}_"
+                f"a12s{a12s}_a21s{a21s}_a12x{a12x}_a21x{a21x}")
+        yield TopologySpec(name=name, params=params, descriptor=descriptor)
+
+
+# def enumerate_lsp_topologies(
+#     base: AdlerParams | None = None,
+#     *,
+#     pair_names: tuple[str, ...] = ("LL", "LS", "LP", "SS", "SP", "PP"),
+#     omega_values: tuple[float, ...] = (-1.0, 0.0, 1.0),
+#     theta_values: tuple[float, ...] = (-1.0, 0.0, 1.0),
+#     alpha_signs: tuple[int, ...] = (0, 1),
+#     beta_signs: tuple[int, ...] = (0, 1),
+# ) -> Iterator[TopologySpec]:
+#     """As :func:`enumerate_topologies`, additionally tagged by L-S-P pair name."""
+#     for pair in pair_names:
+#         for spec in enumerate_SS_topologies(
+#             base,
+#             omega_values=omega_values, theta_values=theta_values,
+#             alpha_signs=alpha_signs, beta_signs=beta_signs,
+#         ):
+#             yield TopologySpec(
+#                 name=f"{pair}::{spec.name}",
+#                 params=spec.params,
+#                 descriptor={**spec.descriptor, "pair": pair},
+#                 pair=pair,
+#             )

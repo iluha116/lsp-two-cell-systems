@@ -32,7 +32,7 @@ from typing import Callable, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
-from ..core.params import AdlerParams
+from ..core.params import AdlerParams, LLParams
 from ..core.qss import positive_root, feedback_factor
 from .cells import CellType
 
@@ -116,3 +116,59 @@ class PairCircuit:
     @property
     def label(self) -> str:
         return f"{self.cell1.label}-{self.cell2.label}"
+
+
+class LLCircuit:
+    def __init__(self, params: LLParams):
+        self.params = params
+
+    def _resolve_qss(self, x1: float, x2: float,
+                     *, tol: float = 1e-10, max_iter: int = 200) -> tuple[float, float]:
+        """Resolves the Quasi-Steady-State for the L-L topology."""
+        x1 = max(x1, 0.0)
+        x2 = max(x2, 0.0)
+        p = self.params
+        c12 = 1.0
+        c21 = 1.0
+
+        for _ in range(max_iter):
+            c12_prev, c21_prev = c12, c21
+
+            # --- C21 Balance ---
+            # Total production of C21 by X2 (regulated by C12 via omega)
+            R1 = p.beta21 * x2 * feedback_factor(c12, p.omega)
+
+            # Total endocytosis sink for C21 (Stem cells + X1 cells)
+            sink21 = p.alpha21_S + p.alpha21_X * x1
+
+            c21 = positive_root(b=1.0 + sink21 - R1, c=max(R1, 0.0))
+
+            # --- C12 Balance ---
+            # Total production of C12 by X1 (regulated by C21 via theta)
+            R2 = p.beta12 * x1 * feedback_factor(c21, p.theta)
+
+            # Total endocytosis sink for C12 (Stem cells + X2 cells)
+            sink12 = p.alpha12_S + p.alpha12_X * x2
+
+            c12 = positive_root(b=1.0 + sink12 - R2, c=max(R2, 0.0))
+
+            # Convergence check
+            if (abs(c12 - c12_prev) < tol * (1.0 + abs(c12))
+                    and abs(c21 - c21_prev) < tol * (1.0 + abs(c21))):
+                return c12, c21
+
+        raise RuntimeError(f"QSS iteration failed for LLCircuit at x1={x1}, x2={x2}")
+
+    def rhs(self, t: float, state: tuple[float, float]) -> tuple[float, float]:
+        """The differential equations for the ODE solver."""
+        x1, x2 = state
+        try:
+            c12, c21 = self._resolve_qss(x1, x2)
+        except RuntimeError:
+            return float('nan'), float('nan')
+
+        # Dimensionless growth equations (Stem pool S is baked into lam1/lam2 as 1.0)
+        dx1 = self.params.lam1 * (c21 / (1.0 + c21)) - x1
+        dx2 = self.params.mu * (self.params.lam2 * (c12 / (1.0 + c12)) - x2)
+
+        return dx1, dx2

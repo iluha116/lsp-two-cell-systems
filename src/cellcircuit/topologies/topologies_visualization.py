@@ -100,12 +100,13 @@ def draw_circuit_networkx(ax, result):
     ax.add_patch(patches.Rectangle((0, 0), 1, 1, facecolor=bg_color, alpha=alpha, transform=ax.transAxes, zorder=-1))
 
     # 2. Build the Graph
-    G = nx.DiGraph()
+    G = nx.MultiDiGraph()
     pos = {
         "X1": (-0.4, 0.0),
         "X2": (0.4, 0.0),
         "C12":(0, -0.4),
         "C21": (0, 0.4),
+        "K": (-1, 0.0)
     }
 
     # Core nodes
@@ -113,19 +114,20 @@ def draw_circuit_networkx(ax, result):
     G.add_node("X2")
     G.add_node("C12")
     G.add_node("C21")
-
+    G.add_node("K")
     # Secretion Edges
 
-
-    # X2 always secretes C21 in this model framework
-
-    G.add_edge("X2", "X1", sign="activation")
-    G.add_edge("X1", "X2", sign="activation")
-
+    G.add_edge("X2", "X1",rad=0.8, sign="activation")
+    G.add_edge("X1", "X2",rad=0.8, sign="activation")
+    G.add_edge("K", "X1", rad=0.0, sign="inhibition")
     if desc["beta22"] > 0:
-        G.add_edge("X2", "X2", sign="activation")
+        G.add_edge("X2", "C12",rad=-0.5, sign="activation")
     if desc["beta11"] > 0:
-        G.add_edge("X1", "X1", sign="activation")
+        G.add_edge("X1", "C21",rad=-0.5, sign="activation")
+    if desc["alpha21"] > 0:
+        G.add_edge("X2", "C12",rad=-0.8, sign="inhibition")
+    if desc["alpha12"] > 0:
+        G.add_edge("X1", "C21",rad=-0.8, sign="inhibition")
 
     # Cross-Regulation (Invisible Nodes)
     if desc["theta"] != 0:
@@ -133,14 +135,14 @@ def draw_circuit_networkx(ax, result):
         # pos["Theta"] = (0.0, 0.4)  # Routes above the cells
         # C21 (from X2) goes to Theta, then Theta regulates X1
         # G.add_edge("CX2", "Theta", sign="activation")
-        G.add_edge("C12", "C21", sign="activation" if desc["theta"] == 1 else "inhibition")
+        G.add_edge("C12", "C21",  rad=0.2, sign="activation" if desc["theta"] == 1 else "inhibition")
 
     if desc["omega"] != 0:
         # G.add_node("Omega")
         # pos["Omega"] = (0.0, -0.4)  # Routes below the cells
         # C12 (from X1) goes to Omega, then Omega regulates X2
         # G.add_edge("X1", "Omega", sign="activation")
-        G.add_edge("C21", "C12", sign="activation" if desc["omega"] == 1 else "inhibition")
+        G.add_edge("C21", "C12", rad=0.2, sign="activation" if desc["omega"] == 1 else "inhibition")
 
     # 3. Draw Visible Nodes
     nx.draw_networkx_nodes(
@@ -151,10 +153,11 @@ def draw_circuit_networkx(ax, result):
         edgecolors="black",
         ax=ax
     )
+
     nx.draw_networkx_labels(G, pos,  ax=ax, font_size=12, font_weight="bold")
 
     # 4. Draw Edges dynamically
-    for u, v, data in G.edges(data=True):
+    for u, v, key, data in G.edges(keys=True, data=True):
         if data["sign"] == "activation":
             style = ArrowStyle.CurveFilledB(head_width=0.4, head_length=0.4)
             color = "blue"
@@ -163,38 +166,22 @@ def draw_circuit_networkx(ax, result):
             color = "red"
 
         # Curve logic
-        rad = 0.8
-
-        # Curve edges routing through invisible nodes to make them look fluid
-        # if "Theta" in (u, v): rad = 0.2
-        # if "Omega" in (u, v): rad = 0.2
+        rad = data["rad"]
 
         connection_style = f"arc3,rad={rad}"
 
-        if u == v:
-            # Let networkx handle autocrine self-loops natively
-            nx.draw_networkx_edges(
-                G, pos,
-                edgelist=[(u, v)],
-                edge_color=color,
-                arrowstyle=style,
-                min_source_margin=15,
-                min_target_margin=15,
-                width=1.5,
-                ax=ax
-            )
-        else:
-            nx.draw_networkx_edges(
-                G, pos,
-                edgelist=[(u, v)],
-                edge_color=color,
-                arrowstyle=style,
-                min_source_margin=15,
-                min_target_margin=15,
-                width=1.5,
-                connectionstyle=connection_style,
-                ax=ax
-            )
+        nx.draw_networkx_edges(
+            G, pos,
+            edgelist=[(u, v)],
+            edge_color=color,
+            arrowstyle=style,
+            min_source_margin=15,
+            min_target_margin=15,
+            width=1.5,
+            connectionstyle=connection_style,
+            ax=ax
+        )
+
 
     # 5. Add Endocytosis 'E' Text Markers
     if desc["alpha12"] > 0:
@@ -207,10 +194,14 @@ def draw_circuit_networkx(ax, result):
     ax.set_ylim(-0.8, 0.8)
     ax.axis("off")
 
+    ax.text(0, 0.6,
+            # result["spec"]["name"],
+            f"ON-OFF: {on_off}/{n_samp}\nON: {on_only}/{n_samp}",
+            ha="center", va="bottom", size=6, family="monospace")
     ax.text(0, -0.75,
             result["spec"]["name"],
             # f"ON-OFF: {on_off}/{n_samp}\nON: {on_only}/{n_samp}",
-            ha="center", va="bottom", size=8, family="monospace")
+            ha="center", va="bottom", size=6, family="monospace")
 
 
 def plot_topology_grid(results: list, n_samples: int):
