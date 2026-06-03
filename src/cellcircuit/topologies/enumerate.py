@@ -73,7 +73,7 @@ def enumerate_SS_topologies(
     Adler screening grid. Override ``alpha_signs=(−1, 0, 1)`` etc. if you
     want to expand into inhibitory variants.
     """
-    b = base if base is not None else AdlerParams()
+    base = base if base is not None else AdlerParams()
     for omega, theta, a12, a21, b11, b22 in product(
         omega_values, theta_values, alpha_signs, alpha_signs,
         beta_signs, beta_signs,
@@ -110,7 +110,7 @@ def enumerate_LL_topologies(
     Adler screening grid. Override ``alpha_signs=(−1, 0, 1)`` etc. if you
     want to expand into inhibitory variants.
     """
-    b = base if base is not None else LLParams()
+    base = base if base is not None else LLParams()
     for omega, theta, a12s, a21s, a12x, a21x in product(
         omega_values, theta_values, alpha_signs, alpha_signs,
         alpha_signs, alpha_signs,

@@ -22,33 +22,34 @@ from typing import Iterable, Iterator
 
 import numpy as np
 
+from topologies import enumerate_LL_topologies, enumerate_SS_topologies
 from ..core.params import AdlerParams
 from .cells import CellType, Labile, Stable, Permanent
 from .pair import PairCircuit
 
 
-def _make_factory(cls1, cls2):
+def _make_factory(cls1, cls2, enumerate_func):
     """Return a zero-arg factory producing fresh instances of (cls1, cls2)."""
 
-    def factory() -> tuple[CellType, CellType]:
+    def factory() -> tuple[CellType, CellType, callable]:
         c1 = cls1()
         c2 = cls2()
         if isinstance(c2, Stable):
             c2.carrying = np.inf
 
-        return c1, c2
+        return c1, c2, enumerate_func
 
     return factory
 
 
 # Canonical ordering: cell1 is the "more proliferative" of the pair.
 CATALOG: dict[str, callable] = {
-    "LL": _make_factory(Labile, Labile),
-    "LS": _make_factory(Labile, Stable),
-    "LP": _make_factory(Labile, Permanent),
-    "SS": _make_factory(Stable, Stable),
-    "SP": _make_factory(Stable, Permanent),
-    "PP": _make_factory(Permanent, Permanent),
+    "LL": _make_factory(Labile, Labile, enumerate_LL_topologies),
+    "LS": _make_factory(Labile, Stable, enumerate_LL_topologies),
+    "LP": _make_factory(Labile, Permanent, enumerate_LL_topologies),
+    "SS": _make_factory(Stable, Stable, enumerate_SS_topologies),
+    "SP": _make_factory(Stable, Permanent, enumerate_LL_topologies),
+    "PP": _make_factory(Permanent, Permanent, enumerate_LL_topologies),
 }
 
 

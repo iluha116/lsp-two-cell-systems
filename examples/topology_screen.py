@@ -15,7 +15,6 @@ from collections import Counter
 from cellcircuit.core import AdlerParams, sample_plausible_parameters
 from cellcircuit.lsp import CATALOG, PairCircuit
 from cellcircuit.analysis import find_fixed_points, classify
-from cellcircuit.topologies import enumerate_topologies
 from _common import save, get_plot_folder
 import json
 from topologies import plot_topology_grid
@@ -23,11 +22,11 @@ from dataclasses import asdict
 
 def screen_one_pair_dual_robustness(pair_name: str, factory, base: AdlerParams, n_samples: int = 5) -> list:
     """Tracks both ON and ON-OFF hits for all topologies."""
-    cell1, cell2 = factory()
+    cell1, cell2, enumerate_func = factory()
     results = []
 
     # We yield the spec along with the results so we know exactly how to draw it later
-    for spec in enumerate_topologies(base):
+    for spec in enumerate_func():
         on_off_hits = 0
         on_hits = 0
 
@@ -65,17 +64,17 @@ def main():
     today_plots_folder = get_plot_folder()
     base = AdlerParams()
     n_samples = 100
-    link = "SS"
-    # link = "LL"
+    # link = "SS"
+    link = "LL"
     factory = CATALOG[link]
 
-    print(f"Screening pair SS across 144 topologies ({n_samples} samples each) ...")
+    print(f"Screening pair {link} across 144 topologies ({n_samples} samples each) ...")
     print("This will take a few minutes. Computing...")
-    results_file_name = f"{today_plots_folder}/topology_screen_results_n_{n_samples}.json"
-    # results = screen_one_pair_dual_robustness(link, factory, base, n_samples)
-    # with open(results_file_name, "w") as outfile:
-    #     json.dump(results, outfile, indent=4)
-    # print("Screening complete. Drawing the 12x12 visual matrix...")
+    results_file_name = f"{today_plots_folder}/topology_screen_results_n_{n_samples}_{link}.json"
+    results = screen_one_pair_dual_robustness(link, factory, base, n_samples)
+    with open(results_file_name, "w") as outfile:
+        json.dump(results, outfile, indent=4)
+    print("Screening complete. Drawing the 12x12 visual matrix...")
     with open(results_file_name, "r") as infile:
         results = json.load(infile)
     fig = plot_topology_grid(results, n_samples)

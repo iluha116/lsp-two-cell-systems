@@ -15,7 +15,6 @@ from dataclasses import dataclass, asdict, field
 from typing import Mapping
 import numpy as np
 
-from __future__ import annotations
 from dataclasses import dataclass, asdict, astuple
 from typing import Mapping, TypeVar, Type, Any
 
