@@ -5,6 +5,10 @@ import numpy as np
 from matplotlib.patches import ArrowStyle
 from pathlib import Path
 
+from analysis.stability import UNSTABLE, ON, ON_AND_ON_OFF, ON_OFF
+from topologies import topology_name_to_params
+from topologies.simulations import get_simulation_regime
+
 OUTPUT_DIR = Path(__file__).resolve().parent / "output"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -79,24 +83,24 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 #     ax.text(0.5, 0.05, f"ON-OFF: {on_off}/{n_samp}\nON: {on_only}/{n_samp}",
 #             ha="center", va="bottom", size=7, family="monospace")
 
-def draw_circuit_networkx(ax, result):
-    """Draws the circuit using NetworkX with optional invisible regulation nodes."""
-    desc = result["spec"]["descriptor"]
-    on_off = result["on_off_hits"]
-    on_only = result["on_hits"]
-    n_samp = result["samples"]
 
-    # 1. Background Color based on dominant regime
-    if on_off > 0:
-        bg_color = "#03c1ef"  # blue for ON-OFF bistability
-        alpha = max(0.1, 0.6 * (on_off / n_samp))
-    elif on_only > 0:
-        bg_color = "#03ff3f"  # green for ON monostability
-        alpha = max(0.1, 0.6 * (on_only / n_samp))
+ON_AND_ON_OFF_COLOR = "#03ff3f"
+ON_OFF_COLOR = "#03c1ef"
+UNSTABLE_COLOR = "#ffffff"
+def get_simulation_color(regime):
+    if regime == ON_AND_ON_OFF:
+        bg_color = ON_AND_ON_OFF_COLOR  # blue for ON-OFF bistability
+    elif regime == ON_OFF:
+        bg_color = ON_OFF_COLOR  # green for ON monostability
     else:
-        bg_color = "#ffffff"  # white for OFF / Unstable
-        alpha = 0.2
+        bg_color =  UNSTABLE_COLOR # white for OFF / Unstable
+    return bg_color
 
+def get_alpha(n_hits,total_samples):
+    return max(0.1, 0.6 * (n_hits / total_samples))
+def draw_circuit_networkx(ax, result, bg_color,alpha):
+    """Draws the circuit using NetworkX with optional invisible regulation nodes."""
+    w, t, a12, a21, b11, b22= topology_name_to_params(result["spec"]["name"])
     ax.add_patch(patches.Rectangle((0, 0), 1, 1, facecolor=bg_color, alpha=alpha, transform=ax.transAxes, zorder=-1))
 
     # 2. Build the Graph
@@ -120,29 +124,29 @@ def draw_circuit_networkx(ax, result):
     G.add_edge("X2", "X1",rad=0.8, sign="activation")
     G.add_edge("X1", "X2",rad=0.8, sign="activation")
     G.add_edge("K", "X1", rad=0.0, sign="inhibition")
-    if desc["beta22"] > 0:
+    if b22 > 0:
         G.add_edge("X2", "C12",rad=-0.5, sign="activation")
-    if desc["beta11"] > 0:
+    if b11 > 0:
         G.add_edge("X1", "C21",rad=-0.5, sign="activation")
-    if desc["alpha21"] > 0:
+    if a21 > 0:
         G.add_edge("X2", "C12",rad=-0.8, sign="inhibition")
-    if desc["alpha12"] > 0:
+    if a12 > 0:
         G.add_edge("X1", "C21",rad=-0.8, sign="inhibition")
 
     # Cross-Regulation (Invisible Nodes)
-    if desc["theta"] != 0:
+    if t != 0:
         # G.add_node("Theta")
         # pos["Theta"] = (0.0, 0.4)  # Routes above the cells
         # C21 (from X2) goes to Theta, then Theta regulates X1
         # G.add_edge("CX2", "Theta", sign="activation")
-        G.add_edge("C12", "C21",  rad=0.2, sign="activation" if desc["theta"] == 1 else "inhibition")
+        G.add_edge("C12", "C21",  rad=0.2, sign="activation" if t == 1 else "inhibition")
 
-    if desc["omega"] != 0:
+    if w != 0:
         # G.add_node("Omega")
         # pos["Omega"] = (0.0, -0.4)  # Routes below the cells
         # C12 (from X1) goes to Omega, then Omega regulates X2
         # G.add_edge("X1", "Omega", sign="activation")
-        G.add_edge("C21", "C12", rad=0.2, sign="activation" if desc["omega"] == 1 else "inhibition")
+        G.add_edge("C21", "C12", rad=0.2, sign="activation" if w == 1 else "inhibition")
 
     # 3. Draw Visible Nodes
     nx.draw_networkx_nodes(
@@ -182,37 +186,58 @@ def draw_circuit_networkx(ax, result):
             ax=ax
         )
 
-
-    # 5. Add Endocytosis 'E' Text Markers
-    if desc["alpha12"] > 0:
-        ax.text(0.4, 0.25, "E", color="red", size=9, weight="bold", ha="center")
-    if desc["alpha21"] > 0:
-        ax.text(-0.4, -0.25, "E", color="red", size=9, weight="bold", ha="center")
-
     # 6. Formatting & Text
     ax.set_xlim(-0.7, 0.7)
     ax.set_ylim(-0.8, 0.8)
     ax.axis("off")
 
-    ax.text(0, 0.6,
-            # result["spec"]["name"],
-            f"ON-OFF: {on_off}/{n_samp}\nON: {on_only}/{n_samp}",
-            ha="center", va="bottom", size=6, family="monospace")
-    ax.text(0, -0.75,
-            result["spec"]["name"],
-            # f"ON-OFF: {on_off}/{n_samp}\nON: {on_only}/{n_samp}",
-            ha="center", va="bottom", size=6, family="monospace")
 
-
-def plot_topology_grid(results: list, n_samples: int):
-    """Generates a 12x12 grid containing all 144 topologies."""
-    rows = int(np.sqrt(len(results)))
-    columns = int(np.ceil(len(results) / rows))
+def configure_results_figure(topologies):
+    rows = int(np.sqrt(len(topologies)))
+    columns = int(np.ceil(len(topologies) / rows))
     fig, axes = plt.subplots(rows, columns, figsize=(26, 26))
     fig.subplots_adjust(wspace=0.1, hspace=0.1)
+    return fig, axes
 
+
+def plot_theoretical_topology_grid(results: list, n_samples: int):
+    """Generates a 12x12 grid containing all 144 topologies."""
+    fig, axes = configure_results_figure(results)
     for ax, res in zip(axes.flat, results):
-        draw_circuit_networkx(ax, res)
+        regime = res["spec"]["regime"]
+        bg_color = get_simulation_color(regime)
+        alpha = 1
+        draw_circuit_networkx(ax, res, bg_color=bg_color, alpha=alpha)
+        ax.text(0, -0.75,
+                res["spec"]["name"],
+                ha="center", va="bottom", size=6, family="monospace")
+    fig.suptitle(
+        f"Original Theoretical of 144 Topological Variants Screen (SS Pair)\nBlue Arrow = Activation | Red Bar = Inhibition | E = Endocytosis",
+        fontsize=26, y=0.92)
+    return fig
+
+def plot_simulated_topology_grid(results: list, n_samples: int):
+    """Generates a 12x12 grid containing all 144 topologies."""
+
+    fig, axes = configure_results_figure(results)
+    for ax, res in zip(axes.flat, results):
+        regime = get_simulation_regime(res)
+        bg_color = get_simulation_color(regime)
+        if regime == ON_AND_ON_OFF or regime == ON_OFF:
+            n_hits = res["on_and_on_off_hits"] if regime == ON_AND_ON_OFF else res["on_off_hits"]
+            alpha = get_alpha(n_hits, res["samples"])
+
+        else:
+            alpha = 1
+        draw_circuit_networkx(ax, res, bg_color=bg_color, alpha=alpha)
+
+        ax.text(0, 0.6,
+                # res["spec"]["name"],
+                f"ON-AND-ON-OFF: {res['on_and_on_off_hits']}/{n_samples} \n ON-OFF: {res['on_off_hits']}/{n_samples}",
+                ha="center", va="bottom", size=6, family="monospace")
+        ax.text(0, -0.75,
+                res["spec"]["name"],
+                ha="center", va="bottom", size=6, family="monospace")
 
     fig.suptitle(
         f"144 Topological Variants Screen (SS Pair)\nBlue Arrow = Activation | Red Bar = Inhibition | E = Endocytosis",

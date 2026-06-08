@@ -11,7 +11,7 @@ import numpy as np
 from cellcircuit.core import AdlerParams, integrate_field_qss
 from cellcircuit.lsp import Stable, PairCircuit
 
-from _common import save
+from _figures_common import save
 
 
 GROUPS = {

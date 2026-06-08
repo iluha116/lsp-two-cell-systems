@@ -12,7 +12,7 @@ import numpy as np
 from cellcircuit.core import AdlerParams
 from cellcircuit.lsp import PairCircuit, Stable
 from cellcircuit.viz import phase_portrait, faceted_grid
-from _common import save
+from _figures_common import save
 
 
 def main():

@@ -11,7 +11,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 from cellcircuit.core import ZhouParams, zhou_field_model2, integrate_rhs
-from _common import save
+from _figures_common import save
 
 
 def main():

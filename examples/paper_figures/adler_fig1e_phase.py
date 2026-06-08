@@ -9,15 +9,13 @@ from __future__ import annotations
 from cellcircuit.core import AdlerParams, integrate_field_qss
 from cellcircuit.lsp import PairCircuit, Stable
 from cellcircuit.viz import phase_portrait, overlay_trajectory
-from _common import save
+from ._figures_common import save
 import numpy as np
-def main():
-    params = AdlerParams()  # canonical interaction defaults
-
-    # 1. Build the S-S circuit using the generalized cell strategies.
-    # We must explicitly map lam1 and lam2 since the second cell grows slower.
-    cell1 = Stable(lam=params.lam1)
-    cell2 = Stable(lam=params.lam2, carrying=np.inf)
+def plot_phase_diagram(
+    params,
+    cell1,
+    cell2,
+):
     circuit = PairCircuit(cell1, cell2, params)
 
     # 2. Wrap the class RHS method for the streamplot
@@ -47,7 +45,16 @@ def main():
             n_points=400
         )
         overlay_trajectory(ax, t, x1, x2, color=color)
+    return ax
 
+def main():
+    params = AdlerParams()  # canonical interaction defaults
+
+    # 1. Build the S-S circuit using the generalized cell strategies.
+    # We must explicitly map lam1 and lam2 since the second cell grows slower.
+    cell1 = Stable(lam=params.lam1)
+    cell2 = Stable(lam=params.lam2, carrying=np.inf)
+    ax = plot_phase_diagram(params, cell1, cell2)
     path = save(ax.figure, "adler_fig1e_phase_ss")
     print(f"Saved: {path}")
 

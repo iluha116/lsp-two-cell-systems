@@ -10,7 +10,7 @@ from __future__ import annotations
 from cellcircuit.core import AdlerParams
 from cellcircuit.lsp import PairCircuit
 from cellcircuit.viz import phase_portrait
-from _common import save
+from _figures_common import save
 from cellcircuit.lsp import Stable
 import numpy as np
 

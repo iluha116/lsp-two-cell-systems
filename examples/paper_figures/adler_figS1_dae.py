@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 
 from cellcircuit.core import AdlerParams, integrate_rhs
 from cellcircuit.lsp import PairCircuit, Stable
-from _common import save
+from _figures_common import save
 
 
 def main():

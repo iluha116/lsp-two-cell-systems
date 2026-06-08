@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 from cellcircuit.core import AdlerParams
 from cellcircuit.lsp import PairCircuit, Stable
 from cellcircuit.analysis import screen_parameter
-from _common import save
+from _figures_common import save
 
 
 REGIME_COLORS = {

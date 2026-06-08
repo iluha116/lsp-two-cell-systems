@@ -25,6 +25,7 @@ from typing import Callable, Sequence
 
 import numpy as np
 from numpy.typing import NDArray
+from sympy.testing.pytest import ON_CI
 
 from .fixed_points import FixedPoint
 
@@ -100,6 +101,10 @@ def _locate(y: NDArray[np.float64], origin_tol: float = 1e-6) -> str:
     return "interior"
 
 
+ON_AND_ON_OFF = "ON-AND-ON-OFF"
+ON = "ON"
+ON_OFF = "ON-OFF"
+UNSTABLE = "UNSTABLE"
 def classify(
     rhs: Callable,
     fixed_points: Sequence[FixedPoint],
@@ -109,7 +114,6 @@ def classify(
     """Return per-point stability reports and an overall regime label.
 
     Regime labels:
-        ``"OFF"``        — only the origin is stable.
         ``"ON"``         — only an interior point is stable.
         ``"ON-OFF"``     — origin stable AND an interior point stable.
         ``"UNSTABLE"``   — no stable fixed points found (limit cycle / blowup).
@@ -127,20 +131,19 @@ def classify(
     stable = [
         r for r in reports
         if r.label in (StabilityLabel.STABLE_NODE, StabilityLabel.STABLE_SPIRAL)
+           or (r.label == StabilityLabel.SADDLE and r.location == "axis")
     ]
     has_off = any(r.location == "origin" for r in stable)
     has_on = any(r.location == "interior" for r in stable)
     has_axis = any(r.location == "axis" for r in stable)
-
-    if has_off and has_on:
-        regime = "ON-OFF"
+    assert has_off == True
+    if has_axis and has_on:
+        regime = ON_AND_ON_OFF
     elif has_on:
-        regime = "ON"
-    elif has_off:
-        regime = "OFF"
+        regime = ON
     elif has_axis:
-        regime = "AXIS-ONLY"
+        regime = ON_OFF
     else:
-        regime = "UNSTABLE"
+        regime = UNSTABLE
 
     return reports, regime

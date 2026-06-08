@@ -11,7 +11,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 from cellcircuit.core import NCellParams, three_cell_chain_rhs, integrate_rhs
-from _common import save
+from _figures_common import save
 
 
 def main():
