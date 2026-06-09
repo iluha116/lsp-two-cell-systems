@@ -18,38 +18,45 @@ This module is *only* a registry; it doesn't touch parameters. Pass an
 
 from __future__ import annotations
 
-from typing import Iterable, Iterator
+from typing import Iterable, Iterator, Callable, Any, TypeAlias
 
 import numpy as np
 
-from topologies import enumerate_LL_topologies, enumerate_SS_topologies
-from ..core.params import AdlerParams
+from core.params import BaseParams
+from topologies import  TopologySpec, SSEnumerator, LLEnumerator, TopologyEnumerator
+from ..core.params import AdlerParams, sample_plausible_SS_parameters, sample_plausible_LL_parameters
 from .cells import CellType, Labile, Stable, Permanent
-from .pair import PairCircuit
+from .pair import PairCircuit, SSCircuit, LLCircuit
 
+# Option A: Using TypeAlias (Recommended for Python 3.10+)
+CircuitFactoryProduct: TypeAlias = tuple[
+    Callable[[BaseParams], PairCircuit],
+    TopologyEnumerator,
+    Callable[[BaseParams], BaseParams]
+]
 
-def _make_factory(cls1, cls2, enumerate_func):
+def _make_factory(cls1, cls2, cell_circuit_constructor, enumerator, parameters_sampler):
     """Return a zero-arg factory producing fresh instances of (cls1, cls2)."""
 
-    def factory() -> tuple[CellType, CellType, callable]:
+    def factory() -> CircuitFactoryProduct:
         c1 = cls1()
         c2 = cls2()
         if isinstance(c2, Stable):
             c2.carrying = np.inf
 
-        return c1, c2, enumerate_func
+        return lambda circuit_params: cell_circuit_constructor(c1,c2,circuit_params), enumerator, parameters_sampler
 
     return factory
 
 
 # Canonical ordering: cell1 is the "more proliferative" of the pair.
-CATALOG: dict[str, callable] = {
-    "LL": _make_factory(Labile, Labile, enumerate_LL_topologies),
-    "LS": _make_factory(Labile, Stable, enumerate_LL_topologies),
-    "LP": _make_factory(Labile, Permanent, enumerate_LL_topologies),
-    "SS": _make_factory(Stable, Stable, enumerate_SS_topologies),
-    "SP": _make_factory(Stable, Permanent, enumerate_LL_topologies),
-    "PP": _make_factory(Permanent, Permanent, enumerate_LL_topologies),
+CATALOG: dict[str, Callable[[],CircuitFactoryProduct]] = {
+    "LL": _make_factory(Labile, Labile, LLCircuit, LLEnumerator(), sample_plausible_LL_parameters),
+    "LS": _make_factory(Labile, Stable, PairCircuit, LLEnumerator(), sample_plausible_SS_parameters),
+    "LP": _make_factory(Labile, Permanent, PairCircuit, LLEnumerator(), sample_plausible_SS_parameters),
+    "SS": _make_factory(Stable, Stable, SSCircuit, SSEnumerator(), sample_plausible_SS_parameters),
+    "SP": _make_factory(Stable, Permanent, PairCircuit, LLEnumerator(), sample_plausible_SS_parameters),
+    "PP": _make_factory(Permanent, Permanent, PairCircuit, LLEnumerator(), sample_plausible_SS_parameters),
 }
 
 

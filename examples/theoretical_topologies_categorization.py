@@ -1,7 +1,8 @@
 #pink
 from analysis.stability import UNSTABLE, ON_AND_ON_OFF, ON, ON_OFF
-from topologies import get_topology_grid_coordinates
-from topologies.enumerate import sort_results
+from topologies import  SSEnumerator
+
+enumerator = SSEnumerator()
 
 OBSERVED_MF_TOPOLOGY = "w-1_t0_a121_a211_b111_b220"
 #🟩 Stable Circuits with ON, ON-OFF, and OFF states (Green)
@@ -172,7 +173,7 @@ unstable_group_b=[
 ]
 
 # You can instantly upgrade your dictionary like this:
-THEORETICAL_TOPOLOGIES = sort_results([{
+THEORETICAL_TOPOLOGIES = enumerator.sort_results([{
         "spec":{
             "name": topo,
             "regime": regime

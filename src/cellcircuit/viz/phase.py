@@ -22,6 +22,9 @@ from typing import Callable, Iterable, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from core import integrate_field_qss
+
+
 # Lazy import: matplotlib is only required when these helpers actually run.
 def _mpl():
     import matplotlib.pyplot as plt
@@ -128,3 +131,35 @@ def mark_fixed_points(ax, reports: Iterable) -> None:
         key = getattr(r.label, "value", str(r.label))
         style = _FP_STYLE.get(key, _FP_STYLE["degenerate"])
         ax.scatter([p[0]], [p[1]], zorder=10, **style)
+
+
+def plot_phase_diagram(circuit, title=""):
+
+    # 2. Wrap the class RHS method for the streamplot
+    def field_fn(x1, x2):
+        return circuit.rhs(0.0, (x1, x2))
+
+    ax = phase_portrait(
+        field_fn,
+        x1_range=(-0.02, 1.0),
+        x2_range=(-0.05, 3.0),
+        n=35,
+        title=title,
+    )
+
+    initial_conditions = [
+        ((0.3, 0.5), "tab:blue"),
+        ((0.05, 0.5), "tab:red"),
+        ((0.2, 0), "darkgreen"),
+    ]
+
+    for ic, color in initial_conditions:
+        # Wrap circuit.rhs so the integrator can swallow the kwargs safely
+        t, x1, x2 = integrate_field_qss(
+            lambda t_, y_, _params=None: circuit.rhs(t_, y_),
+            ic,
+            t_span=(0, 30),
+            n_points=400
+        )
+        overlay_trajectory(ax, t, x1, x2, color=color)
+    return ax

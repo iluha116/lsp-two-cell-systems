@@ -6,7 +6,7 @@ from matplotlib.patches import ArrowStyle
 from pathlib import Path
 
 from analysis.stability import UNSTABLE, ON, ON_AND_ON_OFF, ON_OFF
-from topologies import topology_name_to_params
+from topologies.enumerate import TopologyEnumerator
 from topologies.simulations import get_simulation_regime
 
 OUTPUT_DIR = Path(__file__).resolve().parent / "output"
@@ -98,9 +98,9 @@ def get_simulation_color(regime):
 
 def get_alpha(n_hits,total_samples):
     return max(0.1, 0.6 * (n_hits / total_samples))
-def draw_circuit_networkx(ax, result, bg_color,alpha):
+def draw_circuit_networkx(ax, result, bg_color,alpha, enumerator:TopologyEnumerator):
     """Draws the circuit using NetworkX with optional invisible regulation nodes."""
-    w, t, a12, a21, b11, b22= topology_name_to_params(result["spec"]["name"])
+    params = enumerator.name_to_params_dict(result["spec"]["name"])
     ax.add_patch(patches.Rectangle((0, 0), 1, 1, facecolor=bg_color, alpha=alpha, transform=ax.transAxes, zorder=-1))
 
     # 2. Build the Graph
@@ -124,29 +124,29 @@ def draw_circuit_networkx(ax, result, bg_color,alpha):
     G.add_edge("X2", "X1",rad=0.8, sign="activation")
     G.add_edge("X1", "X2",rad=0.8, sign="activation")
     G.add_edge("K", "X1", rad=0.0, sign="inhibition")
-    if b22 > 0:
+    if params['b22'] > 0:
         G.add_edge("X2", "C12",rad=-0.5, sign="activation")
-    if b11 > 0:
+    if params['b11'] > 0:
         G.add_edge("X1", "C21",rad=-0.5, sign="activation")
-    if a21 > 0:
+    if params['a21'] > 0:
         G.add_edge("X2", "C12",rad=-0.8, sign="inhibition")
-    if a12 > 0:
+    if params['a12'] > 0:
         G.add_edge("X1", "C21",rad=-0.8, sign="inhibition")
 
     # Cross-Regulation (Invisible Nodes)
-    if t != 0:
+    if params['theta'] != 0:
         # G.add_node("Theta")
         # pos["Theta"] = (0.0, 0.4)  # Routes above the cells
         # C21 (from X2) goes to Theta, then Theta regulates X1
         # G.add_edge("CX2", "Theta", sign="activation")
-        G.add_edge("C12", "C21",  rad=0.2, sign="activation" if t == 1 else "inhibition")
+        G.add_edge("C12", "C21",  rad=0.2, sign="activation" if params['theta'] == 1 else "inhibition")
 
-    if w != 0:
+    if params['omega'] != 0:
         # G.add_node("Omega")
         # pos["Omega"] = (0.0, -0.4)  # Routes below the cells
         # C12 (from X1) goes to Omega, then Omega regulates X2
         # G.add_edge("X1", "Omega", sign="activation")
-        G.add_edge("C21", "C12", rad=0.2, sign="activation" if w == 1 else "inhibition")
+        G.add_edge("C21", "C12", rad=0.2, sign="activation" if params['omega'] == 1 else "inhibition")
 
     # 3. Draw Visible Nodes
     nx.draw_networkx_nodes(
@@ -200,14 +200,14 @@ def configure_results_figure(topologies):
     return fig, axes
 
 
-def plot_theoretical_topology_grid(results: list, n_samples: int):
+def plot_theoretical_topology_grid(results: list, enumerator, n_samples: int):
     """Generates a 12x12 grid containing all 144 topologies."""
     fig, axes = configure_results_figure(results)
     for ax, res in zip(axes.flat, results):
         regime = res["spec"]["regime"]
         bg_color = get_simulation_color(regime)
         alpha = 1
-        draw_circuit_networkx(ax, res, bg_color=bg_color, alpha=alpha)
+        draw_circuit_networkx(ax, res, bg_color=bg_color, alpha=alpha, enumerator=enumerator)
         ax.text(0, -0.75,
                 res["spec"]["name"],
                 ha="center", va="bottom", size=6, family="monospace")
@@ -216,7 +216,7 @@ def plot_theoretical_topology_grid(results: list, n_samples: int):
         fontsize=26, y=0.92)
     return fig
 
-def plot_simulated_topology_grid(results: list, n_samples: int):
+def plot_simulated_topology_grid(results: list, enumerator:TopologyEnumerator, n_samples: int):
     """Generates a 12x12 grid containing all 144 topologies."""
 
     fig, axes = configure_results_figure(results)
@@ -229,7 +229,7 @@ def plot_simulated_topology_grid(results: list, n_samples: int):
 
         else:
             alpha = 1
-        draw_circuit_networkx(ax, res, bg_color=bg_color, alpha=alpha)
+        draw_circuit_networkx(ax, res, bg_color=bg_color, alpha=alpha, enumerator=enumerator)
 
         ax.text(0, 0.6,
                 # res["spec"]["name"],
@@ -243,6 +243,7 @@ def plot_simulated_topology_grid(results: list, n_samples: int):
         f"144 Topological Variants Screen (SS Pair)\nBlue Arrow = Activation | Red Bar = Inhibition | E = Endocytosis",
         fontsize=26, y=0.92)
     return fig
+
 
 def save(fig, name: str) -> Path:
     """Save ``fig`` as ``examples/output/{name}.png`` and return the path."""

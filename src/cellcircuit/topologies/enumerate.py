@@ -20,14 +20,15 @@ human-readable signature so screen results can be tabulated.
 
 from __future__ import annotations
 
+from core import AdlerParams
+from core.params import LLParams, BaseParams
+
+import re
+from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from enum import IntEnum
 from itertools import product
 from typing import Iterator
-
-from core import AdlerParams
-from core.params import LLParams, BaseParams
-import re
 
 class InteractionSign(IntEnum):
     NEG = -1
@@ -57,120 +58,157 @@ def _sign(value: float, flag: int) -> float:
         return -abs(value)
     return abs(value)
 
-def SS_topology_name_to_spec(topology_name: str) -> TopologySpec:
-    w, t, a12, a21, b11, b22=topology_name_to_params(topology_name)
-    return SS_params_to_spec(omega=w, theta=t, a12=a12, a21=a21, b11=b11, b22=b22)
-def signed_name(x):
+def _signed_name(x: float) -> str:
     return "0" if x == 0 else f"{int(x):+d}"
 
-def SS_params_to_spec(omega, theta, a12, a21, b11, b22, base=None):
-    base = base if base is not None else AdlerParams()
-    params = AdlerParams(
-        omega=omega,
-        theta=theta,
-        alpha21=_sign(base.alpha21, a21),
-        alpha12=_sign(base.alpha12, a12),
-        beta11=_sign(base.beta11, b11),
-        beta22=_sign(base.beta11, b22),
-        mu=base.mu,
-        lam1=base.lam1,
-        lam2=base.lam2,
-    )
-    descriptor = dict(omega=omega, theta=theta,
-                      alpha12=a12, alpha21=a21,
-                      beta11=b11, beta22=b22)
-    name = (
-        f"w{signed_name(omega)}_"
-        f"t{signed_name(theta)}_"
-        f"a12{a12}_a21{a21}_b11{b11}_b22{b22}"
-    )
-    return TopologySpec(name=name, params=params, descriptor=descriptor)
+
+# ---------------------------------------------------------------------------
+# 1. ABSTRACT BASE ENUMERATOR
+# ---------------------------------------------------------------------------
+class TopologyEnumerator(ABC):
+    """Base class for walking parameter spaces and parsing topology names."""
+
+    @abstractmethod
+    def enumerate_topologies(self, base=None, **kwargs) -> Iterator[TopologySpec]:
+        """Yields all topologies in the defined Cartesian product."""
+        pass
+
+    @abstractmethod
+    def name_to_params_dict(self, topology_name: str) -> dict[str, int]:
+        """Parses a topology name string into a dictionary of integer flags."""
+        pass
+
+    @abstractmethod
+    def params_to_spec(self, base=None, **flags) -> TopologySpec:
+        """Converts integer flags into a concrete TopologySpec."""
+        pass
+
+    @abstractmethod
+    def get_grid_coordinates(self, topology_name: str) -> tuple[int, int]:
+        """Maps a topology name to a (row, col) for plotting/sorting."""
+        pass
+
+    def name_to_spec(self, topology_name: str, base=None) -> TopologySpec:
+        """Generic method that parses a name and builds the spec."""
+        flags = self.name_to_params_dict(topology_name)
+        return self.params_to_spec(base=base, **flags)
+
+    def sort_results(self, results: list[dict]) -> list[dict]:
+        """Sorts screen results logically based on their grid coordinates."""
+        return sorted(
+            results,
+            key=lambda r: self.get_grid_coordinates(r["spec"]["name"])
+        )
 
 
-def enumerate_SS_topologies(
-    base: AdlerParams | None = None,
-    *,
-    omega_values: tuple[float, ...] = (-1.0, 0.0, 1.0),
-    theta_values: tuple[float, ...] = (-1.0, 0.0, 1.0),
-    alpha_signs: tuple[int, ...] = (0, 1),
-    beta_signs: tuple[int, ...] = (0, 1),
-) -> Iterator[TopologySpec]:
-    """Yield all 2-cell topologies in the Cartesian product of the axes.
+# ---------------------------------------------------------------------------
+# 2. SS ENUMERATOR (Fibroblast-Macrophage)
+# ---------------------------------------------------------------------------
+class SSEnumerator(TopologyEnumerator):
 
-    Default product size: ``3 × 3 × 2 × 2 × 2 × 2 = 144`` — the published
-    Adler screening grid. Override ``alpha_signs=(−1, 0, 1)`` etc. if you
-    want to expand into inhibitory variants.
-    """
-    base = base if base is not None else AdlerParams()
-    for omega, theta, a12, a21, b11, b22 in product(
-        omega_values, theta_values, alpha_signs, alpha_signs,
-        beta_signs, beta_signs,
-    ):
+    def enumerate_topologies(
+            self,
+            base: AdlerParams | None = None,
+            *,
+            omega_values: tuple[float, ...] = (-1.0, 0.0, 1.0),
+            theta_values: tuple[float, ...] = (-1.0, 0.0, 1.0),
+            alpha_signs: tuple[int, ...] = (0, 1),
+            beta_signs: tuple[int, ...] = (0, 1),
+    ) -> Iterator[TopologySpec]:
+        for omega, theta, a12, a21, b11, b22 in product(
+                omega_values, theta_values, alpha_signs, alpha_signs,
+                beta_signs, beta_signs,
+        ):
+            yield self.params_to_spec(
+                base=base, omega=omega, theta=theta,
+                a12=a12, a21=a21, b11=b11, b22=b22
+            )
 
-        yield SS_params_to_spec(omega, theta, a12, a21, b11, b22, base=base)
+    def name_to_params_dict(self, topology_name: str) -> dict[str, int]:
+        match = re.match(r"w([+-]?\d+)_t([+-]?\d+)_a12(\d)_a21(\d)_b11(\d)_b22(\d)", topology_name)
+        if not match:
+            raise ValueError(f"Invalid SS topology name: {topology_name}")
+        w, t, a12, a21, b11, b22 = map(int, match.groups())
+        return dict(omega=w, theta=t, a12=a12, a21=a21, b11=b11, b22=b22)
+
+    def params_to_spec(self, base: AdlerParams | None = None, **flags) -> TopologySpec:
+        base = base if base is not None else AdlerParams()
+        omega, theta = flags["omega"], flags["theta"]
+        a12, a21 = flags["a12"], flags["a21"]
+        b11, b22 = flags["b11"], flags["b22"]
+
+        params = AdlerParams(
+            omega=omega, theta=theta,
+            alpha21=_sign(base.alpha21, a21),
+            alpha12=_sign(base.alpha12, a12),
+            beta11=_sign(base.beta11, b11),
+            beta22=_sign(base.beta11, b22),  # Assuming base.beta11 scales both
+            mu=base.mu, lam1=base.lam1, lam2=base.lam2,
+        )
+        name = f"w{_signed_name(omega)}_t{_signed_name(theta)}_a12{a12}_a21{a21}_b11{b11}_b22{b22}"
+        return TopologySpec(name=name, params=params, descriptor=flags)
+
+    def get_grid_coordinates(self, topology_name: str) -> tuple[int, int]:
+        flags = self.name_to_params_dict(topology_name)
+        row = (flags["omega"] + 1) * 4 + (flags["a21"] * 2) + flags["b11"]
+        col = (flags["theta"] + 1) * 4 + (flags["a12"] * 2) + flags["b22"]
+        return row, col
 
 
-def enumerate_LL_topologies(
-    base: LLParams | None = None,
-    *,
-    omega_values: tuple[float, ...] = (-1.0, 0.0, 1.0),
-    theta_values: tuple[float, ...] = (-1.0, 0.0, 1.0),
-    alpha_signs: tuple[int, ...] = (0, 1),
-    beta_signs: tuple[int, ...] = (0, 1),
-) -> Iterator[TopologySpec]:
-    """Yield all 2-cell topologies in the Cartesian product of the axes.
+# ---------------------------------------------------------------------------
+# 3. LL ENUMERATOR (Stem Cell Progenitors)
+# ---------------------------------------------------------------------------
+class LLEnumerator(TopologyEnumerator):
 
-    Default product size: ``3 × 3 × 2 × 2 × 2 × 2 = 144`` — the published
-    Adler screening grid. Override ``alpha_signs=(−1, 0, 1)`` etc. if you
-    want to expand into inhibitory variants.
-    """
-    base = base if base is not None else LLParams()
-    for omega, theta, a12s, a21s, a12x, a21x in product(
-        omega_values, theta_values, alpha_signs, alpha_signs,
-        alpha_signs, alpha_signs,
-    ):
+    def enumerate_topologies(
+            self,
+            base: LLParams | None = None,
+            *,
+            omega_values: tuple[float, ...] = (-1.0, 0.0, 1.0),
+            theta_values: tuple[float, ...] = (-1.0, 0.0, 1.0),
+            alpha_signs: tuple[int, ...] = (0, 1),
+    ) -> Iterator[TopologySpec]:
+        for omega, theta, a12s, a21s, a12x, a21x in product(
+                omega_values, theta_values, alpha_signs, alpha_signs,
+                alpha_signs, alpha_signs,
+        ):
+            yield self.params_to_spec(
+                base=base, omega=omega, theta=theta,
+                a12s=a12s, a21s=a21s, a12x=a12x, a21x=a21x
+            )
+
+    def name_to_params_dict(self, topology_name: str) -> dict[str, int]:
+        match = re.match(r"w([+-]?\d+)_t([+-]?\d+)_a12s(\d)_a21s(\d)_a12x(\d)_a21x(\d)", topology_name)
+        if not match:
+            raise ValueError(f"Invalid LL topology name: {topology_name}")
+        w, t, a12s, a21s, a12x, a21x = map(int, match.groups())
+        return dict(omega=w, theta=t, a12s=a12s, a21s=a21s, a12x=a12x, a21x=a21x)
+
+    def params_to_spec(self, base: LLParams | None = None, **flags) -> TopologySpec:
+        base = base if base is not None else LLParams()
+        omega, theta = flags["omega"], flags["theta"]
+        a12s, a21s = flags["a12s"], flags["a21s"]
+        a12x, a21x = flags["a12x"], flags["a21x"]
+
         params = LLParams(
-            omega=omega,
-            theta=theta,
-            alpha21_S=_sign(base.alpha21_S, a21s),
+            omega=omega, theta=theta,
             alpha12_S=_sign(base.alpha12_S, a12s),
+            alpha21_S=_sign(base.alpha21_S, a21s),
             alpha12_X=_sign(base.alpha12_X, a12x),
             alpha21_X=_sign(base.alpha21_X, a21x),
-            mu=base.mu,
-            lam1=base.lam1,
-            lam2=base.lam2,
+            mu=base.mu, lam1=base.lam1, lam2=base.lam2,
         )
-        descriptor = dict(omega=omega, theta=theta,
-                          alpha12_s=a12s, alpha21_s=a21s,
-                          alpha12_x=a12x, alpha21_x=a21x)
-        name = (f"w{int(omega):+d}_t{int(theta):+d}_"
-                f"a12s{a12s}_a21s{a21s}_a12x{a12x}_a21x{a21x}")
-        yield TopologySpec(name=name, params=params, descriptor=descriptor)
+        name = f"w{_signed_name(omega)}_t{_signed_name(theta)}_a12s{a12s}_a21s{a21s}_a12x{a12x}_a21x{a21x}"
+        return TopologySpec(name=name, params=params, descriptor=flags)
 
-def topology_name_to_params(topology_name):
-    # Extract the values using regex
-    match = re.match(r"w([+-]?\d+)_t([+-]?\d+)_a12(\d)_a21(\d)_b11(\d)_b22(\d)", topology_name)
-    if not match:
-        raise ValueError(f"Invalid topology name: {topology_name}")
+    def get_grid_coordinates(self, topology_name: str) -> tuple[int, int]:
+        """Calculates coordinates to perfectly map the L-L parameters onto a 12x12 grid."""
+        flags = self.name_to_params_dict(topology_name)
+        # We replace the b11/b22 axes with the a21x/a12x axes to maintain a 12x12 sorting structure
+        row = (flags["omega"] + 1) * 4 + (flags["a21s"] * 2) + flags["a21x"]
+        col = (flags["theta"] + 1) * 4 + (flags["a12s"] * 2) + flags["a12x"]
+        return row, col
 
-    w, t, a12, a21, b11, b22 = map(int, match.groups())
-    return w, t, a12, a21, b11, b22
-
-def get_topology_grid_coordinates(topology_name: str) -> tuple[int, int]:
-    """Returns the (row, col) 0-indexed coordinate for Adler Fig S2."""
-    w, t, a12, a21, b11, b22 = topology_name_to_params(topology_name)
-    # Calculate Row (i) and Col (j) using the paper's axis logic
-    row = (w + 1) * 4 + (a21 * 2) + b11
-    col = (t + 1) * 4 + (a12 * 2) + b22
-    return row, col
-def sort_results(results):
-    return sorted(
-        results,
-        key=lambda r: (
-            get_topology_grid_coordinates(r["spec"]["name"])[0],
-            get_topology_grid_coordinates(r["spec"]["name"])[1],
-        )
-    )
 # def enumerate_lsp_topologies(
 #     base: AdlerParams | None = None,
 #     *,

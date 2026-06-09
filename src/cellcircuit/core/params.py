@@ -179,18 +179,16 @@ class NCellParams:
             mu=1.0,
         )
 
-
-def sample_plausible_parameters(topology_params: AdlerParams) -> AdlerParams:
+def randomize_magnitude(val: float, log_min: float, log_max: float) -> float:
+    if val == 0.0:
+        return 0.0
+    mag = 10.0 ** np.random.uniform(log_min, log_max)
+    return mag if val > 0 else -mag
+def sample_plausible_SS_parameters(topology_params: AdlerParams) -> AdlerParams:
     """
     Samples parameters from biologically plausible ranges (Table 2)
     WHILE RESPECTING the structural 0s and signs of the topology.
     """
-    def randomize_magnitude(val: float, log_min: float, log_max: float) -> float:
-        # CRITICAL FIX: If the connection is structurally off, keep it off!
-        if val == 0.0:
-            return 0.0
-        mag = 10.0 ** np.random.uniform(log_min, log_max)
-        return mag if val > 0 else -mag
 
     return AdlerParams(
         omega=topology_params.omega,
@@ -203,6 +201,37 @@ def sample_plausible_parameters(topology_params: AdlerParams) -> AdlerParams:
         beta11=randomize_magnitude(topology_params.beta11, -1.0, 1.0),
         mu=1.0,
         # lam: 2 to 10 (always non-zero structurally)
+        lam1=np.random.uniform(2.0, 10.0),
+        lam2=np.random.uniform(2.0, 10.0),
+    )
+
+
+def sample_plausible_LL_parameters(topology_params: LLParams) -> LLParams:
+    """
+    Samples parameters from biologically plausible ranges for the L-L topology
+    WHILE RESPECTING the structural 0s and signs.
+    """
+
+    return LLParams(
+        omega=topology_params.omega,
+        theta=topology_params.theta,
+
+        # Secretion rates (beta): 0.1 to 10
+        beta12=randomize_magnitude(topology_params.beta12, -1.0, 1.0),
+        beta21=randomize_magnitude(topology_params.beta21, -1.0, 1.0),
+
+        # Endocytosis by Stem cells (alpha_S): 1 to 100
+        alpha12_S=randomize_magnitude(topology_params.alpha12_S, 0.0, 2.0),
+        alpha21_S=randomize_magnitude(topology_params.alpha21_S, 0.0, 2.0),
+
+        # Endocytosis by Differentiated cells (alpha_X): 1 to 100
+        alpha12_X=randomize_magnitude(topology_params.alpha12_X, 0.0, 2.0),
+        alpha21_X=randomize_magnitude(topology_params.alpha21_X, 0.0, 2.0),
+
+        # Timescale ratio
+        mu=1.0,
+
+        # Differentiation/Growth rates (lam): 2 to 10
         lam1=np.random.uniform(2.0, 10.0),
         lam2=np.random.uniform(2.0, 10.0),
     )
