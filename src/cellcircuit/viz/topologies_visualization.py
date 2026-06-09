@@ -85,13 +85,13 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 ON_AND_ON_OFF_COLOR = "#03ff3f"
-ON_OFF_COLOR = "#03c1ef"
+ON_COLOR = "#03c1ef"
 UNSTABLE_COLOR = "#ffffff"
 def get_simulation_color(regime):
     if regime == ON_AND_ON_OFF:
         bg_color = ON_AND_ON_OFF_COLOR  # blue for ON-OFF bistability
-    elif regime == ON_OFF:
-        bg_color = ON_OFF_COLOR  # green for ON monostability
+    elif regime == ON:
+        bg_color = ON_COLOR  # green for ON monostability
     else:
         bg_color =  UNSTABLE_COLOR # white for OFF / Unstable
     return bg_color

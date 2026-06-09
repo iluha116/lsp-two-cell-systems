@@ -38,7 +38,7 @@ OBSERVED_MF_TOPOLOGY,
 
 #🟦 Stable Circuits with ON and OFF states (Blue) - 24 Topologies
 # These circuits have valid down-regulation, but lack the autocrine loop needed for $X_1$ to survive alone (b11=0).
-stable_on_off=[
+stable_on=[
 "w-1_t-1_a120_a210_b110_b220",
 "w-1_t-1_a120_a211_b110_b220",
 "w-1_t-1_a121_a210_b110_b220",
@@ -181,7 +181,7 @@ THEORETICAL_TOPOLOGIES = enumerator.sort_results([{
     }
     for topo, regime in {
         **{topology:ON_AND_ON_OFF for topology in stable_off_on_and_on_off},
-        **{topology: ON_OFF for topology in stable_on_off},
+        **{topology: ON for topology in stable_on},
         **{topology: UNSTABLE for topology in unstable_group_a},
         **{topology: UNSTABLE for topology in unstable_group_b},
     }.items()
