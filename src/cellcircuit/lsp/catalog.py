@@ -24,6 +24,7 @@ import numpy as np
 
 from core.params import BaseParams
 from topologies import  TopologySpec, SSEnumerator, LLEnumerator, TopologyEnumerator
+from viz.topologies_visualization import draw_LL_circuit_network, draw_SS_circuit_network
 from ..core.params import AdlerParams, sample_plausible_SS_parameters, sample_plausible_LL_parameters
 from .cells import CellType, Labile, Stable, Permanent
 from .pair import PairCircuit, SSCircuit, LLCircuit
@@ -32,10 +33,11 @@ from .pair import PairCircuit, SSCircuit, LLCircuit
 CircuitFactoryProduct: TypeAlias = tuple[
     Callable[[BaseParams], PairCircuit],
     TopologyEnumerator,
-    Callable[[BaseParams], BaseParams]
+    Callable[[BaseParams], BaseParams],
+    Callable[[Any],Any]
 ]
 
-def _make_factory(cls1, cls2, cell_circuit_constructor, enumerator, parameters_sampler):
+def _make_factory(cls1, cls2, cell_circuit_constructor, enumerator, parameters_sampler, draw_circuit_network_fn):
     """Return a zero-arg factory producing fresh instances of (cls1, cls2)."""
 
     def factory() -> CircuitFactoryProduct:
@@ -44,19 +46,19 @@ def _make_factory(cls1, cls2, cell_circuit_constructor, enumerator, parameters_s
         if isinstance(c2, Stable):
             c2.carrying = np.inf
 
-        return lambda circuit_params: cell_circuit_constructor(c1,c2,circuit_params), enumerator, parameters_sampler
+        return lambda circuit_params: cell_circuit_constructor(c1,c2,circuit_params), enumerator, parameters_sampler, draw_circuit_network_fn
 
     return factory
 
 
 # Canonical ordering: cell1 is the "more proliferative" of the pair.
 CATALOG: dict[str, Callable[[],CircuitFactoryProduct]] = {
-    "LL": _make_factory(Labile, Labile, LLCircuit, LLEnumerator(), sample_plausible_LL_parameters),
-    "LS": _make_factory(Labile, Stable, PairCircuit, LLEnumerator(), sample_plausible_SS_parameters),
-    "LP": _make_factory(Labile, Permanent, PairCircuit, LLEnumerator(), sample_plausible_SS_parameters),
-    "SS": _make_factory(Stable, Stable, SSCircuit, SSEnumerator(), sample_plausible_SS_parameters),
-    "SP": _make_factory(Stable, Permanent, PairCircuit, LLEnumerator(), sample_plausible_SS_parameters),
-    "PP": _make_factory(Permanent, Permanent, PairCircuit, LLEnumerator(), sample_plausible_SS_parameters),
+    "LL": _make_factory(Labile, Labile, LLCircuit, LLEnumerator(), sample_plausible_LL_parameters, draw_LL_circuit_network),
+    "LS": _make_factory(Labile, Stable, PairCircuit, LLEnumerator(), sample_plausible_SS_parameters, draw_LL_circuit_network),
+    "LP": _make_factory(Labile, Permanent, PairCircuit, LLEnumerator(), sample_plausible_SS_parameters, draw_LL_circuit_network),
+    "SS": _make_factory(Stable, Stable, SSCircuit, SSEnumerator(), sample_plausible_SS_parameters, draw_SS_circuit_network),
+    "SP": _make_factory(Stable, Permanent, PairCircuit, LLEnumerator(), sample_plausible_SS_parameters, draw_LL_circuit_network),
+    "PP": _make_factory(Permanent, Permanent, PairCircuit, LLEnumerator(), sample_plausible_SS_parameters, draw_LL_circuit_network),
 }
 
 

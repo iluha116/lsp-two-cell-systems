@@ -98,7 +98,7 @@ def get_simulation_color(regime):
 
 def get_alpha(n_hits,total_samples):
     return max(0.1, 0.6 * (n_hits / total_samples))
-def draw_circuit_networkx(ax, result, bg_color,alpha, enumerator:TopologyEnumerator):
+def draw_SS_circuit_network(ax, result, bg_color, alpha, enumerator:TopologyEnumerator):
     """Draws the circuit using NetworkX with optional invisible regulation nodes."""
     params = enumerator.name_to_params_dict(result["spec"]["name"])
     ax.add_patch(patches.Rectangle((0, 0), 1, 1, facecolor=bg_color, alpha=alpha, transform=ax.transAxes, zorder=-1))
@@ -129,9 +129,9 @@ def draw_circuit_networkx(ax, result, bg_color,alpha, enumerator:TopologyEnumera
     if params['b11'] > 0:
         G.add_edge("X1", "C21",rad=-0.5, sign="activation")
     if params['a21'] > 0:
-        G.add_edge("X2", "C12",rad=-0.8, sign="inhibition")
-    if params['a12'] > 0:
         G.add_edge("X1", "C21",rad=-0.8, sign="inhibition")
+    if params['a12'] > 0:
+        G.add_edge("X2", "C12",rad=-0.8, sign="inhibition")
 
     # Cross-Regulation (Invisible Nodes)
     if params['theta'] != 0:
@@ -191,6 +191,99 @@ def draw_circuit_networkx(ax, result, bg_color,alpha, enumerator:TopologyEnumera
     ax.set_ylim(-0.8, 0.8)
     ax.axis("off")
 
+def draw_LL_circuit_network(ax, result, bg_color, alpha, enumerator:TopologyEnumerator):
+    """Draws the circuit using NetworkX with optional invisible regulation nodes."""
+    params = enumerator.name_to_params_dict(result["spec"]["name"])
+    ax.add_patch(patches.Rectangle((0, 0), 1, 1, facecolor=bg_color, alpha=alpha, transform=ax.transAxes, zorder=-1))
+
+    # 2. Build the Graph
+    G = nx.MultiDiGraph()
+    pos = {
+        "X1": (-0.4, 0.0),
+        "SX1": (-0.2, 0.0),
+        "X2": (0.4, 0.0),
+        "SX2": (0.2, 0.0),
+        "S": (0, 0.0),
+        "C12":(0, -0.4),
+        "C21": (0, 0.4),
+        # "K": (-1, 0.0)
+    }
+    for node in pos:
+        G.add_node(node)
+
+    G.add_edge("S", "X1",rad=0, sign="activation")
+    G.add_edge("S", "X2",rad=0, sign="activation")
+    G.add_edge("X1", "C12",rad=0.8, sign="activation")
+    G.add_edge("X2", "C21",rad=0.8, sign="activation")
+    G.add_edge("C12", "SX2", rad=0.4, sign="activation")
+    G.add_edge("C21", "SX1",rad=0.4, sign="activation")
+    # G.add_edge("K", "X1", rad=0.0, sign="inhibition")
+    if params['a21x'] > 0:
+        G.add_edge("X1", "C21",rad=-0.8, sign="inhibition")
+    if params['a12x'] > 0:
+        G.add_edge("X2", "C12",rad=-0.8, sign="inhibition")
+    if params['a21s'] > 0:
+        G.add_edge("S", "C21",rad=0, sign="inhibition")
+    if params['a12s'] > 0:
+        G.add_edge("S", "C12",rad=0, sign="inhibition")
+    # Cross-Regulation (Invisible Nodes)
+    if params['theta'] != 0:
+        # G.add_node("Theta")
+        # pos["Theta"] = (0.0, 0.4)  # Routes above the cells
+        # C21 (from X2) goes to Theta, then Theta regulates X1
+        # G.add_edge("CX2", "Theta", sign="activation")
+        G.add_edge("C12", "C21",  rad=1, sign="activation" if params['theta'] == 1 else "inhibition")
+
+    if params['omega'] != 0:
+        # G.add_node("Omega")
+        # pos["Omega"] = (0.0, -0.4)  # Routes below the cells
+        # C12 (from X1) goes to Omega, then Omega regulates X2
+        # G.add_edge("X1", "Omega", sign="activation")
+        G.add_edge("C21", "C12", rad=1, sign="activation" if params['omega'] == 1 else "inhibition")
+
+    # 3. Draw Visible Nodes
+    nx.draw_networkx_nodes(
+        G, pos,
+        nodelist=["X1", "X2", "S", "C12","C21",],
+        # node_color=["salmon", "lightblue"],
+        node_size=[800,800,400, 200,200],
+        edgecolors="black",
+        ax=ax
+    )
+
+    nx.draw_networkx_labels(G, pos,  ax=ax, font_size=12, font_weight="bold")
+
+    # 4. Draw Edges dynamically
+    for u, v, key, data in G.edges(keys=True, data=True):
+        if data["sign"] == "activation":
+            style = ArrowStyle.CurveFilledB(head_width=0.4, head_length=0.4)
+            color = "blue"
+        else:
+            style = ArrowStyle.BarAB(widthA=0, widthB=0.4)
+            color = "red"
+
+        # Curve logic
+        rad = data["rad"]
+
+        connection_style = f"arc3,rad={rad}"
+
+        nx.draw_networkx_edges(
+            G, pos,
+            edgelist=[(u, v)],
+            edge_color=color,
+            arrowstyle=style,
+            min_source_margin=15,
+            min_target_margin=15,
+            width=1.5,
+            connectionstyle=connection_style,
+            ax=ax
+        )
+
+    # 6. Formatting & Text
+    ax.set_xlim(-0.7, 0.7)
+    ax.set_ylim(-0.8, 0.8)
+    ax.axis("off")
+
 
 def configure_results_figure(topologies):
     rows = int(np.sqrt(len(topologies)))
@@ -200,14 +293,14 @@ def configure_results_figure(topologies):
     return fig, axes
 
 
-def plot_theoretical_topology_grid(results: list, enumerator, n_samples: int):
+def plot_theoretical_topology_grid(results: list, enumerator,draw_circuit_network, n_samples: int):
     """Generates a 12x12 grid containing all 144 topologies."""
     fig, axes = configure_results_figure(results)
     for ax, res in zip(axes.flat, results):
         regime = res["spec"]["regime"]
         bg_color = get_simulation_color(regime)
         alpha = 1
-        draw_circuit_networkx(ax, res, bg_color=bg_color, alpha=alpha, enumerator=enumerator)
+        draw_circuit_network(ax, res, bg_color=bg_color, alpha=alpha, enumerator=enumerator)
         ax.text(0, -0.75,
                 res["spec"]["name"],
                 ha="center", va="bottom", size=6, family="monospace")
@@ -216,7 +309,7 @@ def plot_theoretical_topology_grid(results: list, enumerator, n_samples: int):
         fontsize=26, y=0.92)
     return fig
 
-def plot_simulated_topology_grid(results: list, enumerator:TopologyEnumerator, n_samples: int):
+def plot_simulated_topology_grid(results: list, enumerator:TopologyEnumerator, draw_circuit_network, n_samples: int):
     """Generates a 12x12 grid containing all 144 topologies."""
 
     fig, axes = configure_results_figure(results)
@@ -229,7 +322,7 @@ def plot_simulated_topology_grid(results: list, enumerator:TopologyEnumerator, n
 
         else:
             alpha = 1
-        draw_circuit_networkx(ax, res, bg_color=bg_color, alpha=alpha, enumerator=enumerator)
+        draw_circuit_network(ax, res, bg_color=bg_color, alpha=alpha, enumerator=enumerator)
 
         ax.text(0, 0.6,
                 # res["spec"]["name"],

@@ -137,7 +137,7 @@ def compare_simulated_results_to_theoretical(simulated_results):
 
 def main(n_samples, link):
     today_plots_folder = get_plot_folder()
-    circuit_constructor, enumerator, parameters_sampler = CATALOG[link]()
+    circuit_constructor, enumerator, parameters_sampler, draw_circuit_network_fn = CATALOG[link]()
 
     print(f"Screening pair {link} across 144 topologies ({n_samples} samples each) ...")
     print("This will take a few minutes. Computing...")
@@ -150,12 +150,11 @@ def main(n_samples, link):
     with open(results_file_name, "r") as infile:
         results = json.load(infile)
 
-    compare_simulated_results_to_theoretical(results)
 
     # 1. Plot and save simulated topology
 
 
-    fig_sim = plot_simulated_topology_grid(results, enumerator, n_samples)
+    fig_sim = plot_simulated_topology_grid(results, enumerator, draw_circuit_network_fn, n_samples)
     fig_filename_sim = f"{today_plots_folder}/simulated_topology_{len(results)}_grid_nx_{link}.pdf"
 
     # Save explicitly using the specific figure object
@@ -163,12 +162,15 @@ def main(n_samples, link):
     print(f"\nsimulated Grid saved to: {fig_filename_sim}")
 
     # 2. Plot and save theoretical topology
-    fig_theo = plot_theoretical_topology_grid(THEORETICAL_TOPOLOGIES, enumerator=enumerator, n_samples=n_samples)
-    fig_filename_theo = f"{today_plots_folder}/theoretical_topology_{len(THEORETICAL_TOPOLOGIES)}_grid_nx_{link}.pdf"
+    if link =="SS":
+        compare_simulated_results_to_theoretical(results)
+        fig_theo = plot_theoretical_topology_grid(THEORETICAL_TOPOLOGIES, enumerator=enumerator,
+                                                  draw_circuit_network=draw_circuit_network_fn, n_samples=n_samples)
+        fig_filename_theo = f"{today_plots_folder}/theoretical_topology_{len(THEORETICAL_TOPOLOGIES)}_grid_nx_{link}.pdf"
 
-    # Save explicitly using the specific figure object
-    fig_theo.savefig(fig_filename_theo, bbox_inches='tight')
-    print(f"\ntheoretical Grid saved to: {fig_filename_theo}")
+        # Save explicitly using the specific figure object
+        fig_theo.savefig(fig_filename_theo, bbox_inches='tight')
+        print(f"\ntheoretical Grid saved to: {fig_filename_theo}")
 
 def plot_single_topology_simulations(n_samples:int, link:str, topology_name:str):
     today_plots_folder = get_plot_folder()
@@ -185,8 +187,8 @@ def plot_single_topology_simulations(n_samples:int, link:str, topology_name:str)
 
 if __name__ == "__main__":
     n_samples = 100
-    # link = "SS"
-    link = "LL"
+    link = "SS"
+    # link = "LL"
     main(n_samples, link)
     # plot_single_topology_simulations(n_samples, link,OBSERVED_MF_TOPOLOGY)
     # plot_single_topology_simulations(n_samples, link, )
