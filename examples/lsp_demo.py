@@ -19,7 +19,7 @@ from cellcircuit.core import AdlerParams, integrate_field_qss
 from cellcircuit.lsp import build_all_pairs
 from cellcircuit.analysis import find_fixed_points, classify
 from cellcircuit.viz import phase_portrait, mark_fixed_points, overlay_trajectory, faceted_grid
-from _figures_common import save
+from _common import save
 
 
 def main():

@@ -34,6 +34,7 @@ from core.params import BaseParams
 from topologies import TopologySpec, TopologyEnumerator
 from viz import plot_phase_diagram
 
+import matplotlib.pyplot as plt
 
 from typing import Callable
 
@@ -151,20 +152,31 @@ def main(n_samples, link):
 
     compare_simulated_results_to_theoretical(results)
 
-    fig = plot_simulated_topology_grid(results,enumerator, n_samples)
-    path = save(fig, f"simulated_topology_{len(results)}_grid_nx_{link}")
-    print(f"\nsimulated Grid saved to: {path}")
-    fig = plot_theoretical_topology_grid(THEORETICAL_TOPOLOGIES, enumerator=enumerator, n_samples=n_samples)
-    path = save(fig, f"theoretical_topology_{len(THEORETICAL_TOPOLOGIES)}_grid_nx_{link}")
-    print(f"\ntheoretical Grid saved to: {path}")
+    # 1. Plot and save simulated topology
 
-def plot_single_topology_simulations(n_samples:int, link:str):
+
+    fig_sim = plot_simulated_topology_grid(results, enumerator, n_samples)
+    fig_filename_sim = f"{today_plots_folder}/simulated_topology_{len(results)}_grid_nx_{link}.pdf"
+
+    # Save explicitly using the specific figure object
+    fig_sim.savefig(fig_filename_sim, bbox_inches='tight')
+    print(f"\nsimulated Grid saved to: {fig_filename_sim}")
+
+    # 2. Plot and save theoretical topology
+    fig_theo = plot_theoretical_topology_grid(THEORETICAL_TOPOLOGIES, enumerator=enumerator, n_samples=n_samples)
+    fig_filename_theo = f"{today_plots_folder}/theoretical_topology_{len(THEORETICAL_TOPOLOGIES)}_grid_nx_{link}.pdf"
+
+    # Save explicitly using the specific figure object
+    fig_theo.savefig(fig_filename_theo, bbox_inches='tight')
+    print(f"\ntheoretical Grid saved to: {fig_filename_theo}")
+
+def plot_single_topology_simulations(n_samples:int, link:str, topology_name:str):
     today_plots_folder = get_plot_folder()
     circuit_constructor, enumerator, parameters_sampler = CATALOG["SS"]()
     results_file_name = f"{today_plots_folder}/topology_screen_results_n_{n_samples}_{link}.json"
     with open(results_file_name, "r") as infile:
         results = json.load(infile)
-    mf_spec = enumerator.name_to_spec(OBSERVED_MF_TOPOLOGY)
+    mf_spec = enumerator.name_to_spec(topology_name)
     plot_simulations = True
     result = simulate_one_spec((mf_spec,circuit_constructor, parameters_sampler, n_samples, plot_simulations))
 
@@ -173,7 +185,8 @@ def plot_single_topology_simulations(n_samples:int, link:str):
 
 if __name__ == "__main__":
     n_samples = 100
-    link = "SS"
-    # link = "LL"
+    # link = "SS"
+    link = "LL"
     main(n_samples, link)
-    # plot_single_topology_simulations(n_samples, link)
+    # plot_single_topology_simulations(n_samples, link,OBSERVED_MF_TOPOLOGY)
+    # plot_single_topology_simulations(n_samples, link, )
