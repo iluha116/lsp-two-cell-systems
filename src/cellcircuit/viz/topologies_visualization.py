@@ -5,7 +5,7 @@ import numpy as np
 from matplotlib.patches import ArrowStyle
 from pathlib import Path
 
-from analysis.stability import UNSTABLE, ON, ON_AND_ON_OFF, ON_OFF
+from analysis.stability import UNSTABLE, ON, ON_AND_ON_OFF
 from topologies.enumerate import TopologyEnumerator
 from topologies.simulations import get_simulation_regime
 
@@ -139,14 +139,14 @@ def draw_SS_circuit_network(ax, result, bg_color, alpha, enumerator:TopologyEnum
         # pos["Theta"] = (0.0, 0.4)  # Routes above the cells
         # C21 (from X2) goes to Theta, then Theta regulates X1
         # G.add_edge("CX2", "Theta", sign="activation")
-        G.add_edge("C12", "C21",  rad=0.2, sign="activation" if params['theta'] == 1 else "inhibition")
+        G.add_edge("C21", "C12",  rad=0.2, sign="activation" if params['theta'] == 1 else "inhibition")
 
     if params['omega'] != 0:
         # G.add_node("Omega")
         # pos["Omega"] = (0.0, -0.4)  # Routes below the cells
         # C12 (from X1) goes to Omega, then Omega regulates X2
         # G.add_edge("X1", "Omega", sign="activation")
-        G.add_edge("C21", "C12", rad=0.2, sign="activation" if params['omega'] == 1 else "inhibition")
+        G.add_edge("C12", "C21", rad=0.2, sign="activation" if params['omega'] == 1 else "inhibition")
 
     # 3. Draw Visible Nodes
     nx.draw_networkx_nodes(
@@ -232,14 +232,14 @@ def draw_LL_circuit_network(ax, result, bg_color, alpha, enumerator:TopologyEnum
         # pos["Theta"] = (0.0, 0.4)  # Routes above the cells
         # C21 (from X2) goes to Theta, then Theta regulates X1
         # G.add_edge("CX2", "Theta", sign="activation")
-        G.add_edge("C12", "C21",  rad=2, sign="activation" if params['theta'] == 1 else "inhibition")
+        G.add_edge("C21", "C12",  rad=2, sign="activation" if params['theta'] == 1 else "inhibition")
 
     if params['omega'] != 0:
         # G.add_node("Omega")
         # pos["Omega"] = (0.0, -0.4)  # Routes below the cells
         # C12 (from X1) goes to Omega, then Omega regulates X2
         # G.add_edge("X1", "Omega", sign="activation")
-        G.add_edge("C21", "C12", rad=2, sign="activation" if params['omega'] == 1 else "inhibition")
+        G.add_edge("C12", "C21", rad=2, sign="activation" if params['omega'] == 1 else "inhibition")
 
     # 3. Draw Visible Nodes
     nx.draw_networkx_nodes(
@@ -302,8 +302,14 @@ def configure_results_figure(topologies):
 def plot_theoretical_topology_grid(results: list, enumerator,draw_circuit_network, n_samples: int):
     """Generates a 12x12 grid containing all 144 topologies."""
     fig, axes = configure_results_figure(results)
+    total_on = 0
+    total_on_and_on_off = 0
     for ax, res in zip(axes.flat, results):
         regime = res["spec"]["regime"]
+        if regime == ON_AND_ON_OFF:
+            total_on_and_on_off += 1
+        if regime == ON:
+            total_on += 1
         bg_color = get_simulation_color(regime)
         alpha = 1
         draw_circuit_network(ax, res, bg_color=bg_color, alpha=alpha, enumerator=enumerator)
@@ -313,19 +319,25 @@ def plot_theoretical_topology_grid(results: list, enumerator,draw_circuit_networ
     fig.suptitle(
         f"Original Theoretical of 144 Topological Variants Screen (SS Pair)\nBlue Arrow = Activation | Red Bar = Inhibition | E = Endocytosis",
         fontsize=26, y=0.92)
+    print(f"theoretical - total_on_and_on_off- {total_on_and_on_off}, total_on- {total_on}")
     return fig
 
 def plot_simulated_topology_grid(results: list, enumerator:TopologyEnumerator, draw_circuit_network, n_samples: int):
     """Generates a 12x12 grid containing all 144 topologies."""
 
     fig, axes = configure_results_figure(results)
+    total_on = 0
+    total_on_and_on_off = 0
     for ax, res in zip(axes.flat, results):
         regime = get_simulation_regime(res)
         bg_color = get_simulation_color(regime)
-        if regime == ON_AND_ON_OFF or regime == ON_OFF:
+        if regime == ON_AND_ON_OFF or regime == ON:
             n_hits = res["on_and_on_off_hits"] if regime == ON_AND_ON_OFF else res["on_off_hits"]
             alpha = get_alpha(n_hits, res["samples"])
-
+            if regime == ON_AND_ON_OFF:
+                total_on_and_on_off += 1
+            if regime == ON:
+                total_on += 1
         else:
             alpha = 1
         draw_circuit_network(ax, res, bg_color=bg_color, alpha=alpha, enumerator=enumerator)
@@ -341,6 +353,7 @@ def plot_simulated_topology_grid(results: list, enumerator:TopologyEnumerator, d
     fig.suptitle(
         f"144 Topological Variants Screen (SS Pair)\nBlue Arrow = Activation | Red Bar = Inhibition | E = Endocytosis",
         fontsize=26, y=0.92)
+    print(f"simulations - total_on_and_on_off- {total_on_and_on_off}, total_on- {total_on}")
     return fig
 
 

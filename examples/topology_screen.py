@@ -7,36 +7,25 @@ you can see which (pair, topology) combinations yield ON / ON-OFF / etc.
 This is the screening pipeline you described: a systematic loop to identify
 which topologies lead to stable phase diagrams across the cell-type pairs.
 """
-from dataclasses import asdict
 
-from cellcircuit.core import AdlerParams
-from cellcircuit.lsp import CATALOG, PairCircuit
-from _common import save, get_plot_folder
 import json
-
-from core.params import BaseParams
-from topologies import TopologyEnumerator
-from theoretical_topologies_categorization import THEORETICAL_TOPOLOGIES, OBSERVED_MF_TOPOLOGY
-
-
-from multiprocessing import Pool, cpu_count
-
-from topologies.simulations import get_simulation_regime
-from viz.topologies_visualization import plot_theoretical_topology_grid, plot_simulated_topology_grid
-
-from analysis.stability import ON_AND_ON_OFF, ON, ON_OFF
-from cellcircuit.core import AdlerParams
-from cellcircuit.lsp import PairCircuit
-from cellcircuit.analysis import find_fixed_points, classify
 from dataclasses import asdict
-
-from core.params import BaseParams
-from topologies import TopologySpec, TopologyEnumerator
-from viz import plot_phase_diagram
-
-import matplotlib.pyplot as plt
-
+from multiprocessing import Pool, cpu_count
 from typing import Callable
+
+import numpy as np
+
+from _common import get_plot_folder
+from analysis.stability import ON_AND_ON_OFF, ON, ON_OFF, UNSTABLE
+from cellcircuit.analysis import find_fixed_points, classify
+from cellcircuit.lsp import CATALOG
+from cellcircuit.lsp import PairCircuit
+from core.params import BaseParams
+from topologies.theoretical_topologies_categorization import THEORETICAL_TOPOLOGIES
+from topologies import TopologySpec, TopologyEnumerator
+from topologies.simulations import get_simulation_regime
+from viz import plot_phase_diagram
+from viz.topologies_visualization import plot_theoretical_topology_grid, plot_simulated_topology_grid
 
 try:
     from typing import TypeAlias
@@ -117,24 +106,57 @@ def screen_one_pair_dual_robustness(
 
 
 
-def compare_simulated_results_to_theoretical(simulated_results):
+def get_mismatched_topologies_simulated_results_to_theoretical(simulated_results, enumerator:TopologyEnumerator):
+
     new_topologies_categorization = {}
     total_mislabeled = 0
+    mismatches = {}
     for result in simulated_results:
         name = result["spec"]['name']
         regime = get_simulation_regime(result)
         new_topologies_categorization[name] = regime
+    regimes = [ON, ON_AND_ON_OFF, UNSTABLE]
+    mismatch_count = np.zeros((len(regimes), len(regimes)))
     for topology in THEORETICAL_TOPOLOGIES:
         topology_name = topology["spec"]["name"]
-        theoretical_topology_regime = topology["spec"]['regime']
-        simulated_topology_regime = new_topologies_categorization[topology_name]
-        if theoretical_topology_regime != simulated_topology_regime:
-            print(f"for topology {topology_name} \n theoretical - {theoretical_topology_regime} "
-                  f"is not equal to simulated {simulated_topology_regime}")
-            total_mislabeled+=1
+        params = enumerator.name_to_params_dict(topology_name)
+        if not ((params["b22"] > 0 and params["a12"] > 0) or ( params["b22"] > 0 and params["theta"] == -1)):
+
+
+            theoretical_topology_regime = topology["spec"]['regime']
+            simulated_topology_regime = new_topologies_categorization[topology_name]
+            theoretical_regime = topology["spec"]['regime']
+            simulated_index = [index for index, regime in enumerate(regimes) if simulated_topology_regime == regime][0]
+            theoretical_index = [index for index, regime in enumerate(regimes) if theoretical_regime == regime][0]
+            mismatch_count[simulated_index, theoretical_index] += 1
+            if theoretical_topology_regime != simulated_topology_regime:
+                print(f"for topology {topology_name} \n theoretical - {theoretical_topology_regime} "
+                      f"is not equal to simulated {simulated_topology_regime}")
+                total_mislabeled+=1
+                mismatches[topology_name] = {
+                    "theoretical": theoretical_topology_regime,
+                    "simulated": simulated_topology_regime,
+                }
+
+    print(mismatch_count)
+    # for regime in enumerate(regimes):
     print(f"total mislabeled topologies - {total_mislabeled} / {len(THEORETICAL_TOPOLOGIES)}")
+    return mismatches
 
 
+def filters_to_filename(filters: dict|None) -> str:
+    """Convert filter dictionary to safe filename string.
+
+    Example: {'b22': '>0', 'a12': '>0'} -> 'b22_gt0_a12_gt0'
+    """
+    if filters is None:
+        return ""
+    parts = []
+    for key, value in sorted(filters.items()):
+        # Replace operator symbols with text
+        value_str = str(value).replace('>', 'gt').replace('<', 'lt').replace('=', 'eq')
+        parts.append(f"{key}_{value_str}")
+    return '_'.join(parts)
 def main(n_samples, link):
     today_plots_folder = get_plot_folder()
     circuit_constructor, enumerator, parameters_sampler, draw_circuit_network_fn = CATALOG[link]()
@@ -147,15 +169,27 @@ def main(n_samples, link):
     # with open(results_file_name, "w") as outfile:
     #     json.dump(results, outfile, indent=4)
     # print("Screening complete. Drawing the 12x12 visual matrix...")
+    filters = None
+    filters = {
+        'b22': '>0',
+        'a12': '>0',
+    }
     with open(results_file_name, "r") as infile:
-        results = json.load(infile)
+        results = enumerator.sort_results(json.load(infile))
+        # results = [result for result in results if result['spec']['descriptor']['b22'] > 0 and result['spec']['descriptor']['a12'] > 0]
+
+        # results = [result for result in results if result not in enumerator.filter_results(results, filters)]
+        print()
+
 
 
     # 1. Plot and save simulated topology
-
-
+    mismatches = None
+    if link =="SS":
+        mismatches = get_mismatched_topologies_simulated_results_to_theoretical(results, enumerator)
+    results = [result for result in results if result['spec']['name'] in mismatches.keys()]
     fig_sim = plot_simulated_topology_grid(results, enumerator, draw_circuit_network_fn, n_samples)
-    fig_filename_sim = f"{today_plots_folder}/simulated_topology_{len(results)}_grid_nx_{link}.pdf"
+    fig_filename_sim = f"{today_plots_folder}/simulated_topology_{len(results)}_grid_nx_{link}_{filters_to_filename(filters)}.pdf"
 
     # Save explicitly using the specific figure object
     fig_sim.savefig(fig_filename_sim, bbox_inches='tight')
@@ -163,21 +197,27 @@ def main(n_samples, link):
 
     # 2. Plot and save theoretical topology
     if link =="SS":
-        compare_simulated_results_to_theoretical(results)
-        fig_theo = plot_theoretical_topology_grid(THEORETICAL_TOPOLOGIES, enumerator=enumerator,
+        # theoretical_filtered  = [result for result in THEORETICAL_TOPOLOGIES if result not in enumerator.filter_results(THEORETICAL_TOPOLOGIES, filters)]
+        theoretical_filtered = [result for result in THEORETICAL_TOPOLOGIES if result['spec']['name'] in mismatches.keys()]
+        # filters = {
+        #     'b22': '>0',
+        #     'theta': -1,
+        # }
+        # theoretical_filtered = [result for result in THEORETICAL_TOPOLOGIES if result in enumerator.filter_results(THEORETICAL_TOPOLOGIES, filters)]
+        fig_theo = plot_theoretical_topology_grid(theoretical_filtered, enumerator=enumerator,
                                                   draw_circuit_network=draw_circuit_network_fn, n_samples=n_samples)
-        fig_filename_theo = f"{today_plots_folder}/theoretical_topology_{len(THEORETICAL_TOPOLOGIES)}_grid_nx_{link}.pdf"
+        fig_filename_theo = f"{today_plots_folder}/theoretical_topology_{len(theoretical_filtered)}_grid_nx_{link}_{filters_to_filename(filters)}.pdf"
 
         # Save explicitly using the specific figure object
         fig_theo.savefig(fig_filename_theo, bbox_inches='tight')
         print(f"\ntheoretical Grid saved to: {fig_filename_theo}")
 
 def plot_single_topology_simulations(n_samples:int, link:str, topology_name:str):
-    today_plots_folder = get_plot_folder()
-    circuit_constructor, enumerator, parameters_sampler = CATALOG["SS"]()
-    results_file_name = f"{today_plots_folder}/topology_screen_results_n_{n_samples}_{link}.json"
-    with open(results_file_name, "r") as infile:
-        results = json.load(infile)
+    # today_plots_folder = get_plot_folder()
+    circuit_constructor, enumerator, parameters_sampler, draw_circuit_network_fn = CATALOG[link]()
+    # results_file_name = f"{today_plots_folder}/topology_screen_results_n_{n_samples}_{link}.json"
+    # with open(results_file_name, "r") as infile:
+    #     results = json.load(infile)
     mf_spec = enumerator.name_to_spec(topology_name)
     plot_simulations = True
     result = simulate_one_spec((mf_spec,circuit_constructor, parameters_sampler, n_samples, plot_simulations))
@@ -187,11 +227,8 @@ def plot_single_topology_simulations(n_samples:int, link:str, topology_name:str)
 
 if __name__ == "__main__":
     n_samples = 100
-    # link = "SS"
-    link = "LL"
+    link = "SS"
+    # link = "LL"
     main(n_samples, link)
     # plot_single_topology_simulations(n_samples, link,OBSERVED_MF_TOPOLOGY)
-    # plot_single_topology_simulations(n_samples, link, )
-
-
-
+    # plot_single_topology_simulations(n_samples, link, "w0_t0_a121_a210_b111_b221")

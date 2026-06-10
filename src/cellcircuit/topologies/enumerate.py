@@ -100,6 +100,77 @@ class TopologyEnumerator(ABC):
             key=lambda r: self.get_grid_coordinates(r["spec"]["name"])
         )
 
+    def filter_results(self, results: list[dict], filters: dict) -> list[dict]:
+        """Filter results based on descriptor criteria.
+
+        Args:
+            results: List of result dictionaries with 'spec' containing 'descriptor'
+            filters: Dictionary with keys from descriptor and comparison values.
+                     Values can be:
+                     - Plain numbers for equality: {'a12': 0}
+                     - String with operator: {'b22': '>0', 'theta': '=-1'}
+
+        Returns:
+            Filtered list of results matching ALL criteria (AND logic)
+
+        """
+
+        def matches_criteria(descriptor: dict, filters: dict) -> bool:
+            """Check if descriptor matches all filter criteria."""
+            for key, criterion in filters.items():
+                if key not in descriptor:
+                    return False
+
+                value = descriptor[key]
+
+                # Parse criterion
+                if isinstance(criterion, str):
+                    # String format: '>0', '=0', '<1', etc.
+                    if criterion[0] in '><=' and criterion[1:].lstrip('-').isdigit():
+                        operator = criterion[0]
+                        if operator == '>' and criterion[1] == '=':
+                            # Handle '>=' case
+                            operator = '>='
+                            threshold = float(criterion[2:])
+                        elif operator == '<' and criterion[1] == '=':
+                            # Handle '<=' case
+                            operator = '<='
+                            threshold = float(criterion[2:])
+                        elif operator == '=':
+                            threshold = float(criterion[1:])
+                            operator = '=='
+                        else:
+                            threshold = float(criterion[1:])
+
+                        # Apply comparison
+                        if operator == '>':
+                            if not (value > threshold):
+                                return False
+                        elif operator == '>=':
+                            if not (value >= threshold):
+                                return False
+                        elif operator == '<':
+                            if not (value < threshold):
+                                return False
+                        elif operator == '<=':
+                            if not (value <= threshold):
+                                return False
+                        elif operator == '==':
+                            if not (value == threshold):
+                                return False
+                    else:
+                        # If not a valid operator format, treat as equality
+                        if value != float(criterion):
+                            return False
+                else:
+                    # Numeric format: assume equality
+                    if value != criterion:
+                        return False
+
+            return True
+
+        return [result for result in results if matches_criteria(self.name_to_params_dict(result["spec"]["name"]), filters)]
+
 
 # ---------------------------------------------------------------------------
 # 2. SS ENUMERATOR (Fibroblast-Macrophage)
@@ -149,10 +220,31 @@ class SSEnumerator(TopologyEnumerator):
         return TopologySpec(name=name, params=params, descriptor=flags)
 
     def get_grid_coordinates(self, topology_name: str) -> tuple[int, int]:
-        flags = self.name_to_params_dict(topology_name)
-        row = (flags["omega"] + 1) * 4 + (flags["a21"] * 2) + flags["b11"]
-        col = (flags["theta"] + 1) * 4 + (flags["a12"] * 2) + flags["b22"]
+        import pandas as pd
+        from cellcircuit.topologies.theoretical_topologies_categorization import TOPOLOGY_CSV, normalize_topology_name
+
+        # Load the CSV once (ideally cache this)
+        df = pd.read_csv(TOPOLOGY_CSV)
+        df["topology_id"] = df["topology_id"].apply(normalize_topology_name)
+
+        # Find this topology
+        row_data = df[df["topology_id"] == topology_name]
+        if row_data.empty:
+            raise ValueError(f"Topology {topology_name} not found in CSV")
+
+        figure_order = row_data.iloc[0]["figure_order"]
+
+        row = figure_order // 12
+        col = figure_order % 12
+
         return row, col
+        #flags = self.name_to_params_dict(topology_name)
+        #i = flags["b11"] + 2*flags["a12"] + 4*flags["a21"]+ 8 * flags["a21"] + 16*(flags["omega"] + 1) + 48*(flags["theta"] + 2)
+        #row = i // 12
+        #col = i % 12
+        # row = (flags["omega"] + 1) * 4 + (flags["a21"] * 2) + flags["b11"]
+        # col = (flags["theta"] + 1) * 4 + (flags["a12"] * 2) + flags["b22"]
+        #return row, col
 
 
 # ---------------------------------------------------------------------------
