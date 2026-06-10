@@ -187,8 +187,8 @@ def plot_single_topology_simulations(n_samples:int, link:str, topology_name:str)
 
 if __name__ == "__main__":
     n_samples = 100
-    link = "SS"
-    # link = "LL"
+    # link = "SS"
+    link = "LL"
     main(n_samples, link)
     # plot_single_topology_simulations(n_samples, link,OBSERVED_MF_TOPOLOGY)
     # plot_single_topology_simulations(n_samples, link, )

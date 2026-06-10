@@ -151,14 +151,14 @@ def draw_SS_circuit_network(ax, result, bg_color, alpha, enumerator:TopologyEnum
     # 3. Draw Visible Nodes
     nx.draw_networkx_nodes(
         G, pos,
-        nodelist=["X1", "X2",  "C12","C21",],
+        nodelist=["X1", "X2", "C12","C21",],
         # node_color=["salmon", "lightblue"],
-        node_size=[800,800,200,200],
+        node_size=[600,600,250,250],
         edgecolors="black",
         ax=ax
     )
 
-    nx.draw_networkx_labels(G, pos,  ax=ax, font_size=12, font_weight="bold")
+    nx.draw_networkx_labels(G, pos,  ax=ax, font_size=7, font_weight="bold")
 
     # 4. Draw Edges dynamically
     for u, v, key, data in G.edges(keys=True, data=True):
@@ -179,8 +179,8 @@ def draw_SS_circuit_network(ax, result, bg_color, alpha, enumerator:TopologyEnum
             edgelist=[(u, v)],
             edge_color=color,
             arrowstyle=style,
-            min_source_margin=15,
-            min_target_margin=15,
+            min_source_margin=10,
+            min_target_margin=13,
             width=1.5,
             connectionstyle=connection_style,
             ax=ax
@@ -232,26 +232,32 @@ def draw_LL_circuit_network(ax, result, bg_color, alpha, enumerator:TopologyEnum
         # pos["Theta"] = (0.0, 0.4)  # Routes above the cells
         # C21 (from X2) goes to Theta, then Theta regulates X1
         # G.add_edge("CX2", "Theta", sign="activation")
-        G.add_edge("C12", "C21",  rad=1, sign="activation" if params['theta'] == 1 else "inhibition")
+        G.add_edge("C12", "C21",  rad=2, sign="activation" if params['theta'] == 1 else "inhibition")
 
     if params['omega'] != 0:
         # G.add_node("Omega")
         # pos["Omega"] = (0.0, -0.4)  # Routes below the cells
         # C12 (from X1) goes to Omega, then Omega regulates X2
         # G.add_edge("X1", "Omega", sign="activation")
-        G.add_edge("C21", "C12", rad=1, sign="activation" if params['omega'] == 1 else "inhibition")
+        G.add_edge("C21", "C12", rad=2, sign="activation" if params['omega'] == 1 else "inhibition")
 
     # 3. Draw Visible Nodes
     nx.draw_networkx_nodes(
         G, pos,
-        nodelist=["X1", "X2", "S", "C12","C21",],
+        nodelist=["X1", "X2", "S", "C12","C21"],
         # node_color=["salmon", "lightblue"],
-        node_size=[800,800,400, 200,200],
+        node_size=[500,500,350, 200,200],
         edgecolors="black",
         ax=ax
     )
-
-    nx.draw_networkx_labels(G, pos,  ax=ax, font_size=12, font_weight="bold")
+    visible_labels = {
+        "X1": "X1",
+        "X2": "X2",
+        "S": "S",
+        "C12": "C12",
+        "C21": "C21"
+    }
+    nx.draw_networkx_labels(G, pos, labels=visible_labels, ax=ax, font_size=7, font_weight="bold")
 
     # 4. Draw Edges dynamically
     for u, v, key, data in G.edges(keys=True, data=True):
@@ -272,8 +278,8 @@ def draw_LL_circuit_network(ax, result, bg_color, alpha, enumerator:TopologyEnum
             edgelist=[(u, v)],
             edge_color=color,
             arrowstyle=style,
-            min_source_margin=15,
-            min_target_margin=15,
+            min_source_margin=10,
+            min_target_margin=11,
             width=1.5,
             connectionstyle=connection_style,
             ax=ax
@@ -326,7 +332,7 @@ def plot_simulated_topology_grid(results: list, enumerator:TopologyEnumerator, d
 
         ax.text(0, 0.6,
                 # res["spec"]["name"],
-                f"ON-AND-ON-OFF: {res['on_and_on_off_hits']}/{n_samples} \n ON-OFF: {res['on_off_hits']}/{n_samples}",
+                f"ON-AND-ON-OFF: {res['on_and_on_off_hits']}/{n_samples} \n ON: {res['on_hits']}/{n_samples}",
                 ha="center", va="bottom", size=6, family="monospace")
         ax.text(0, -0.75,
                 res["spec"]["name"],
