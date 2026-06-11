@@ -16,7 +16,7 @@ RESULTS_PATH = (
     PROJECT_ROOT
     / "examples"
     / "plots"
-    / "2026-06-08"
+    / "2026-06-11"
     / "topology_screen_results_n_100_SS.json"
 )
 
@@ -29,7 +29,7 @@ STABLE_COLORS = {"green", "blue"}
 def classify_topology(result):
     if result["on_and_on_off_hits"] > 0:
         return "green"
-    if result["on_off_hits"] > 0:
+    if result["on_hits"] > 0:
         return "blue"
     return "white"
 
@@ -44,10 +44,10 @@ def build_rows(results):
             "name": result["spec"]["name"],
             "omega": descriptor["omega"],
             "theta": descriptor["theta"],
-            "alpha12": descriptor["alpha12"],
-            "alpha21": descriptor["alpha21"],
-            "beta11": descriptor["beta11"],
-            "beta22": descriptor["beta22"],
+            "alpha12": descriptor["a12"],
+            "alpha21": descriptor["a21"],
+            "beta11": descriptor["b11"],
+            "beta22": descriptor["b22"],
             "color": classify_topology(result),
         }
 

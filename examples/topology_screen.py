@@ -120,8 +120,8 @@ def get_mismatched_topologies_simulated_results_to_theoretical(simulated_results
     for topology in THEORETICAL_TOPOLOGIES:
         topology_name = topology["spec"]["name"]
         params = enumerator.name_to_params_dict(topology_name)
-        if not ((params["b22"] > 0 and params["a12"] > 0) or ( params["b22"] > 0 and params["theta"] == -1)):
-
+        # if not ((params["b22"] > 0 and params["a12"] > 0) or ( params["b22"] > 0 and params["theta"] == -1)):
+        if True:
 
             theoretical_topology_regime = topology["spec"]['regime']
             simulated_topology_regime = new_topologies_categorization[topology_name]
@@ -211,6 +211,8 @@ def main(n_samples, link):
         # Save explicitly using the specific figure object
         fig_theo.savefig(fig_filename_theo, bbox_inches='tight')
         print(f"\ntheoretical Grid saved to: {fig_filename_theo}")
+
+
 
 def plot_single_topology_simulations(n_samples:int, link:str, topology_name:str):
     # today_plots_folder = get_plot_folder()

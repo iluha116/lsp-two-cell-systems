@@ -33,7 +33,7 @@ RESULTS_PATH = (
     PROJECT_ROOT
     / "examples"
     / "plots"
-    / "2026-06-08"
+    / "2026-06-11"
     / "topology_screen_results_n_100_SS.json"
 )
 
@@ -59,7 +59,7 @@ def classify_topology(result):
     """
     if result["on_and_on_off_hits"] > 0:
         return "green"
-    if result["on_off_hits"] > 0:
+    if result["on_hits"] > 0:
         return "blue"
     return "white"
 
@@ -96,10 +96,10 @@ def build_rows(results):
             "name": result["spec"]["name"],
             "omega": descriptor["omega"],
             "theta": descriptor["theta"],
-            "alpha12": descriptor["alpha12"],
-            "alpha21": descriptor["alpha21"],
-            "beta11": descriptor["beta11"],
-            "beta22": descriptor["beta22"],
+            "alpha12": descriptor["a12"],
+            "alpha21": descriptor["a21"],
+            "beta11": descriptor["b11"],
+            "beta22": descriptor["b22"],
             "on_and_on_off_hits": result["on_and_on_off_hits"],
             "on_off_hits": result["on_off_hits"],
             "on_hits": result["on_hits"],
@@ -430,6 +430,17 @@ def main():
         results = json.load(file)
 
     rows = build_rows(results)
+
+    import csv
+    csv_out = PROJECT_ROOT / "examples" / "simulated_topology_features.csv"
+    keys = ["name", "omega", "theta", "alpha12", "alpha21", "beta11", "beta22",
+            "on_and_on_off_hits", "on_off_hits", "on_hits", "samples", "color", "stable"]
+    with open(csv_out, "w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, keys)
+        writer.writeheader()
+        for r in rows:
+            writer.writerow({k: r.get(k, "") for k in keys})
+    print("Wrote CSV to", csv_out)
 
     print_color_counts(rows)
     analyze_single_features(rows)
