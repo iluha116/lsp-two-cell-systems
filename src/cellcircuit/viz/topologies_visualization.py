@@ -332,7 +332,7 @@ def plot_simulated_topology_grid(results: list, enumerator:TopologyEnumerator, d
         regime = get_simulation_regime(res)
         bg_color = get_simulation_color(regime)
         if regime == ON_AND_ON_OFF or regime == ON:
-            n_hits = res["on_and_on_off_hits"] if regime == ON_AND_ON_OFF else res["on_off_hits"]
+            n_hits = res["on_and_on_off_hits"] if regime == ON_AND_ON_OFF else res["on_hits"]
             alpha = get_alpha(n_hits, res["samples"])
             if regime == ON_AND_ON_OFF:
                 total_on_and_on_off += 1

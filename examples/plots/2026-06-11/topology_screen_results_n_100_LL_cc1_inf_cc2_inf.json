@@ -1,0 +1,4466 @@
+[
+    {
+        "spec": {
+            "name": "w-1_t-1_a12s0_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 15,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t-1_a12s0_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 10,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t-1_a12s1_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 20,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t-1_a12s1_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 13,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t0_a12s0_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 12,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t0_a12s0_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 18,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t0_a12s1_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 13,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t0_a12s1_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 29,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t+1_a12s0_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 20,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t+1_a12s0_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 16,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t+1_a12s1_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 3,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t+1_a12s1_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 4,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t-1_a12s0_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 6,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t-1_a12s0_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 17,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t-1_a12s1_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 23,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t-1_a12s1_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 21,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t0_a12s0_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 9,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t0_a12s0_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 6,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t0_a12s1_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 25,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t0_a12s1_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 19,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t+1_a12s0_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 17,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t+1_a12s0_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 22,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t+1_a12s1_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 1,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t+1_a12s1_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 4,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t-1_a12s0_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 30,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t-1_a12s0_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 18,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t-1_a12s1_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 15,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t-1_a12s1_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 13,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t0_a12s0_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 19,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t0_a12s0_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 20,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t0_a12s1_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 11,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t0_a12s1_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 16,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t+1_a12s0_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 6,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t+1_a12s0_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 1,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t+1_a12s1_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 2,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t+1_a12s1_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 1,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t-1_a12s0_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 21,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t-1_a12s0_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 18,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t-1_a12s1_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 11,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t-1_a12s1_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 18,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t0_a12s0_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 26,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t0_a12s0_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 18,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t0_a12s1_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 14,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t0_a12s1_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 21,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t+1_a12s0_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 3,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t+1_a12s0_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 5,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t+1_a12s1_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 1,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w-1_t+1_a12s1_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": -1.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 2,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t-1_a12s0_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 15,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t-1_a12s0_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 12,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t-1_a12s1_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 15,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t-1_a12s1_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 20,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t0_a12s0_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 8,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t0_a12s0_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 15,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t0_a12s1_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 12,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t0_a12s1_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 18,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t+1_a12s0_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 6,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t+1_a12s0_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 2,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t+1_a12s1_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 3,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t+1_a12s1_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 4,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t-1_a12s0_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 14,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t-1_a12s0_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 13,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t-1_a12s1_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 23,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t-1_a12s1_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 24,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t0_a12s0_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 12,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t0_a12s0_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 13,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t0_a12s1_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 20,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t0_a12s1_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 21,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t+1_a12s0_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 17,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t+1_a12s0_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 12,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t+1_a12s1_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 2,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t+1_a12s1_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 4,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t-1_a12s0_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 16,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t-1_a12s0_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 20,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t-1_a12s1_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 6,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t-1_a12s1_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 12,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t0_a12s0_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 16,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t0_a12s0_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 17,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t0_a12s1_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 3,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t0_a12s1_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 8,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t+1_a12s0_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 4,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t+1_a12s0_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 1,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t+1_a12s1_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 1,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t+1_a12s1_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 1,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t-1_a12s0_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 20,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t-1_a12s0_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 18,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t-1_a12s1_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 17,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t-1_a12s1_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 18,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t0_a12s0_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 23,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t0_a12s0_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 20,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t0_a12s1_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 14,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t0_a12s1_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 18,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t+1_a12s0_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 8,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t+1_a12s0_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 1,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t+1_a12s1_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 0,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w0_t+1_a12s1_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 0.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 4,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t-1_a12s0_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 14,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t-1_a12s0_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 11,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t-1_a12s1_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 4,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t-1_a12s1_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 2,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t0_a12s0_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 8,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t0_a12s0_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 3,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t0_a12s1_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 3,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t0_a12s1_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 1,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t+1_a12s0_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 5,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t+1_a12s0_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 0,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t+1_a12s1_a21s0_a12x0_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 0,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t+1_a12s1_a21s0_a12x1_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 0,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t-1_a12s0_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 37,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t-1_a12s0_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 23,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t-1_a12s1_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 11,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t-1_a12s1_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 5,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t0_a12s0_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 37,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t0_a12s0_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 14,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t0_a12s1_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 3,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t0_a12s1_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 3,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t+1_a12s0_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 0,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t+1_a12s0_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 0,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t+1_a12s1_a21s0_a12x0_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 0,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t+1_a12s1_a21s0_a12x1_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 0.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 0,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 0,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t-1_a12s0_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 17,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t-1_a12s0_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 1,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t-1_a12s1_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 2,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t-1_a12s1_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 0,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t0_a12s0_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 9,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t0_a12s0_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 1,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t0_a12s1_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 1,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t0_a12s1_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 0,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t+1_a12s0_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 1,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t+1_a12s0_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 0,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t+1_a12s1_a21s1_a12x0_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 0,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t+1_a12s1_a21s1_a12x1_a21x0",
+            "params": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 0.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 0
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 0,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t-1_a12s0_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 26,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t-1_a12s0_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 5,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t-1_a12s1_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 1,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t-1_a12s1_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": -1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 2,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t0_a12s0_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 21,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t0_a12s0_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 7,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t0_a12s1_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 3,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t0_a12s1_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 0.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 3,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t+1_a12s0_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 1,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t+1_a12s0_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 0.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "a12s": 0,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 0,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t+1_a12s1_a21s1_a12x0_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 0.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 0,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 0,
+        "samples": 100
+    },
+    {
+        "spec": {
+            "name": "w+1_t+1_a12s1_a21s1_a12x1_a21x1",
+            "params": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "beta12": 5.0,
+                "beta21": 5.0,
+                "alpha12_S": 1.0,
+                "alpha21_S": 1.0,
+                "alpha12_X": 10.0,
+                "alpha21_X": 10.0,
+                "mu": 1.0,
+                "lam1": 4.0,
+                "lam2": 4.0
+            },
+            "descriptor": {
+                "omega": 1.0,
+                "theta": 1.0,
+                "a12s": 1,
+                "a21s": 1,
+                "a12x": 1,
+                "a21x": 1
+            },
+            "pair": null
+        },
+        "on_and_on_off_hits": 0,
+        "on_off_hits": 0,
+        "on_hits": 0,
+        "samples": 100
+    }
+]

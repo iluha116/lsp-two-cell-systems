@@ -193,7 +193,7 @@ from analysis.stability import UNSTABLE, ON_AND_ON_OFF, ON
 from topologies import SSEnumerator
 
 
-TOPOLOGY_CSV = "adler_figS2_144_topology_parameter_strings.csv"
+TOPOLOGY_CSV = "../../examples/adler_figS2_144_topology_parameter_strings.csv"
 
 OBSERVED_MF_TOPOLOGY = "w-1_t0_a121_a211_b111_b220"
 

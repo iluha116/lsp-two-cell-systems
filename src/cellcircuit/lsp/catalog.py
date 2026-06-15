@@ -18,41 +18,42 @@ This module is *only* a registry; it doesn't touch parameters. Pass an
 
 from __future__ import annotations
 
-from typing import Iterable, Iterator, Callable, Any, TypeAlias
+from typing import Iterable, Iterator, Callable, Any, TypeAlias, Type, Optional
 
 import numpy as np
 
 from core.params import BaseParams
 from topologies import  TopologySpec, SSEnumerator, LLEnumerator, TopologyEnumerator
 from viz.topologies_visualization import draw_LL_circuit_network, draw_SS_circuit_network
-from ..core.params import AdlerParams, sample_plausible_SS_parameters, sample_plausible_LL_parameters
+from cellcircuit.core.params import AdlerParams, sample_plausible_SS_parameters, sample_plausible_LL_parameters
+
 from .cells import CellType, Labile, Stable, Permanent
 from .pair import PairCircuit, SSCircuit, LLCircuit
 
 # Option A: Using TypeAlias (Recommended for Python 3.10+)
 CircuitFactoryProduct: TypeAlias = tuple[
-    Callable[[BaseParams], PairCircuit],
+    tuple[Type[PairCircuit], CellType,CellType],
     TopologyEnumerator,
     Callable[[BaseParams], BaseParams],
     Callable[[Any],Any]
 ]
 
-def _make_factory(cls1, cls2, cell_circuit_constructor, enumerator, parameters_sampler, draw_circuit_network_fn):
+def _make_factory(cls1, cls2, clcell_circuit, enumerator, parameters_sampler, draw_circuit_network_fn):
     """Return a zero-arg factory producing fresh instances of (cls1, cls2)."""
 
-    def factory() -> CircuitFactoryProduct:
+    def factory(cc1=1.0, cc2=1.0) -> CircuitFactoryProduct:
         c1 = cls1()
         c2 = cls2()
-        if isinstance(c2, Stable):
-            c2.carrying = np.inf
+        c1.carrying = cc1
+        c2.carrying = cc2
 
-        return lambda circuit_params: cell_circuit_constructor(c1,c2,circuit_params), enumerator, parameters_sampler, draw_circuit_network_fn
+        return (clcell_circuit,c1,c2), enumerator, parameters_sampler, draw_circuit_network_fn
 
     return factory
 
 
 # Canonical ordering: cell1 is the "more proliferative" of the pair.
-CATALOG: dict[str, Callable[[],CircuitFactoryProduct]] = {
+CATALOG: dict[str, Callable[[Optional[float],Optional[float]],CircuitFactoryProduct]] = {
     "LL": _make_factory(Labile, Labile, LLCircuit, LLEnumerator(), sample_plausible_LL_parameters, draw_LL_circuit_network),
     "LS": _make_factory(Labile, Stable, PairCircuit, LLEnumerator(), sample_plausible_SS_parameters, draw_LL_circuit_network),
     "LP": _make_factory(Labile, Permanent, PairCircuit, LLEnumerator(), sample_plausible_SS_parameters, draw_LL_circuit_network),

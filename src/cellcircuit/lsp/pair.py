@@ -33,8 +33,8 @@ from typing import Callable, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
-from ..core.params import AdlerParams, LLParams
-from ..core.qss import positive_root, feedback_factor
+from cellcircuit.core.params import BaseParams, AdlerParams, LLParams
+from cellcircuit.core.qss import positive_root, feedback_factor
 from .cells import CellType, Labile, Stable
 
 
@@ -53,7 +53,7 @@ class PairCircuit(ABC):
     """
     cell1: CellType
     cell2: CellType
-    params: AdlerParams
+    params: BaseParams
     @abstractmethod
     def _resolve_qss(self, x1: float, x2: float, *, tol: float = 1e-10, max_iter: int = 200) -> tuple[float, float]:
         """Must be implemented by subclasses to define the steady-state cytokine concentrations."""
@@ -121,7 +121,13 @@ class SSCircuit(PairCircuit):
 
     def rhs(self, t: float, y: Sequence[float], *_) -> NDArray[np.float64]:
         x1, x2 = float(y[0]), float(y[1])
-        c12, c21 = self._resolve_qss(x1, x2)
+
+        try:
+            c12, c21 = self._resolve_qss(x1, x2)
+        except RuntimeError:
+            # If QSS fails to converge, return NaNs so the plot/solver doesn't crash
+            return np.array([float('nan'), float('nan')], dtype=float)
+
         dx1 = self.cell1.rhs(x1, c21)
         dx2 = self.params.mu * self.cell2.rhs(x2, c12)
         return np.array([dx1, dx2], dtype=float)

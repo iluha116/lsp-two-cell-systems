@@ -7,6 +7,20 @@ Python translation of the two Wolfram Mathematica notebooks in this repo:
 
 Plus a three-cell **L-S-P** expansion framework (Labile / Stable / Permanent
 cell archetypes) and combinatorial topology screening.
+For Context here is a project Idea that I am working on:
+
+This proposal aims to expand the mathematical model introduced in the paper, which describes how biological tissues maintain a stable size and cell proportion through feedback loops. In the original study, the focus was primarily on a simple system of two stable cells  (mature cells that divide when needed) and how they regulate each other to reach a steady state. We propose to build upon this foundation by making the model more representative of complex biological organs, incorporating three distinct types of cells: labile cells (L)(stem cells that divide and differentiate), stable cells (S), and permanent cells (P) (such as neurons, which do not divide but require growth factors to survive)
+
+
+
+Our project will focus on modeling the six possible ways these three cell types can interact through secreted growth factors
+(all the combinations of pairs - PP,PS,PL,SS,SL,LL).
+While the original research mainly explored how stable cells regulate their own growth (SS),
+our proposal investigates the remaining five types of interactions.
+For example, we will model how permanent cells rely on survival factors from stable cells,
+or how labile cells receive signals to either self-renew or differentiate.
+By mathematically analyzing these six interaction combinations,
+we hope to discover which specific feedback circuits for each of combinations  are necessary to keep complex tissues healthy.
 
 The equations are:
 Cell Dynamics Equations
@@ -37,8 +51,8 @@ $$\frac{dC_{12}}{dt}=\beta_{12}X_{1}\left(1-\frac{1}{2}\theta(1+\theta)+\theta h
 $$\frac{dC_{21}}{dt}=\beta_{21}X_{2}\left(1-\frac{1}{2}\omega(1+\omega)+\omega h(C_{12})\right)+\beta_{11}X_{1}-\alpha_{21}X_{1}h(C_{21})-\gamma C_{21}$$
 3. Labile-labile:
 $$\frac{dS}{dt}=0$$
-$$\frac{dX_{1}}{dt}=S\cdot\lambda_{21}\cdot h(C_{21})-X_1\cdot\mu_{1}$$
-$$\frac{dX_{2}}{dt}=S\cdot\lambda_{12}\cdot h(C_{12})-X_2\cdot\mu_{2}$$
+$$\frac{dX_{1}}{dt}=S\cdot\lambda_{1}\cdot h(C_{21})-X_1\cdot\mu_{1}$$
+$$\frac{dX_{2}}{dt}=S\cdot\lambda_{2}\cdot h(C_{12})-X_2\cdot\mu_{2}$$
 
 In our system S is a constant number of cells. And the cytokines are: 
 $$\frac{dC_{12}}{dt}=\beta_{12}X_{1}\left(1-\frac{1}{2}\theta(1+\theta)+\theta h(C_{21})\right)-h(C_{12})\cdot(\alpha_{12}\cdot S+\alpha'{12}\cdot X{2})-\gamma C_{12}$$
@@ -60,7 +74,7 @@ Setting them to Quasi-Steady-State ($0$), we get:$$0 = \tilde{\beta}_{12}\tilde{
 ## Install
 
 ```bash
-pip install -e .
+pip install -e .v                                                                          
 ```
 
 Apple Silicon: scipy ≥ 1.11 and numpy ≥ 1.24 ship native arm64 wheels — no extra steps.

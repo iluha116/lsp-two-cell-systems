@@ -101,16 +101,22 @@ def _locate(y: NDArray[np.float64], origin_tol: float = 1e-6) -> str:
     return "interior"
 
 
-ON_AND_ON_OFF = "ON-AND-ON-OFF"
-ON = "ON"
-ON_OFF = "ON-OFF"
-UNSTABLE = "UNSTABLE"
+
+from typing import Literal
+
+# Define the custom type
+RegimeType = Literal["ON-AND-ON-OFF", "ON", "ON-OFF", "UNSTABLE", "ERROR"]
+ON_AND_ON_OFF:RegimeType = "ON-AND-ON-OFF"
+ON:RegimeType = "ON"
+ON_OFF:RegimeType = "ON-OFF"
+UNSTABLE:RegimeType = "UNSTABLE"
+ERROR:RegimeType = "ERROR"
 def classify(
     rhs: Callable,
     fixed_points: Sequence[FixedPoint],
     *,
     params=None,
-) -> tuple[list[StabilityReport], str]:
+) -> tuple[list[StabilityReport], RegimeType]:
     """Return per-point stability reports and an overall regime label.
 
     Regime labels:

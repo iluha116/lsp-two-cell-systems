@@ -11,16 +11,18 @@ which topologies lead to stable phase diagrams across the cell-type pairs.
 import json
 from dataclasses import asdict
 from multiprocessing import Pool, cpu_count
-from typing import Callable
+from typing import Callable, Type, Optional
 
 import numpy as np
 
 from _common import get_plot_folder
-from analysis.stability import ON_AND_ON_OFF, ON, ON_OFF, UNSTABLE
+from analysis.stability import ON_AND_ON_OFF, ON, ON_OFF, UNSTABLE, RegimeType, ERROR
 from cellcircuit.analysis import find_fixed_points, classify
 from cellcircuit.lsp import CATALOG
-from cellcircuit.lsp import PairCircuit
-from core.params import BaseParams
+from cellcircuit.lsp import PairCircuit,CellType
+from core.params import BaseParams, AdlerParams
+from lsp import Stable
+from lsp.pair import SSCircuit
 from topologies.theoretical_topologies_categorization import THEORETICAL_TOPOLOGIES
 from topologies import TopologySpec, TopologyEnumerator
 from topologies.simulations import get_simulation_regime
@@ -32,14 +34,45 @@ try:
 except ImportError:
     from typing_extensions import TypeAlias # For Python 3.9 and older
 
+def run_simulation(params:BaseParams, plot_simulations:bool,circuit_constructor:tuple[Type[PairCircuit], CellType,CellType], topology_name:str) -> RegimeType:
+    cell_circuit_class, c1, c2 = circuit_constructor
+    c1.lam=params.lam1
+    c2.lam=params.lam2
+    circuit = cell_circuit_class(c1, c2, params)
+    x1_range = (-0.1, 4)
+    x2_range = (-0.1, 4)
+    if plot_simulations:
+        params_rounded = {
+            k[:1] + k[-2:]: round(v, 2) if isinstance(v, float) else v
+            for k, v in params.to_dict().items()
+        }
 
+        ax = plot_phase_diagram(circuit, title=f"{json.dumps(params_rounded)}",
+                                x1_range=x1_range, x2_range=x2_range)
+        ax.figure.show()
+    try:
+        fps = find_fixed_points(
+            circuit.rhs,
+            bounds=(x1_range, x2_range),
+            n_grid=8,
+        )
+        _reports, regime = classify(circuit.rhs, fps)
+    except Exception:
+        regime = ERROR
+    # if regime == ON_AND_ON_OFF:
+    #     params_str = (f"AdlerParams(omega={params.omega}, theta={params.theta}, alpha21={params.alpha21},"
+    #                   f" alpha12={params.alpha12}, beta12={params.beta12}, beta11={params.beta11}, beta22={params.beta22}, mu={params.mu}, lam1={params.lam1},lam2={params.lam2})")
+    #     print(params_str)
+    return  regime
 def simulate_one_spec(args:tuple[
     TopologySpec,
-    Callable[[BaseParams], PairCircuit],
+    tuple[Type[PairCircuit], CellType,CellType],
     Callable[[BaseParams], BaseParams],
     int,
     bool
 ]):
+    on_params=[]
+    on_and_on_off_params=[]
     spec, circuit_constructor, parameters_sampler, n_samples, plot_simulations = args
 
     on_and_on_off_hits = 0
@@ -48,24 +81,14 @@ def simulate_one_spec(args:tuple[
 
     for _ in range(n_samples):
         test_params = parameters_sampler(spec.params)
-        circuit = circuit_constructor(test_params)
-        if plot_simulations:
-            ax = plot_phase_diagram(circuit, title=f"{spec.name} (S-S Topology) — phase portrait")
-            ax.figure.show()
-        try:
-            fps = find_fixed_points(
-                circuit.rhs,
-                bounds=((0.0, 2.0), (0.0, 25.0)),
-                n_grid=8,
-            )
-            _reports, regime = classify(circuit.rhs, fps)
-        except Exception:
-            regime = "ERROR"
+        regime = run_simulation(test_params, plot_simulations,circuit_constructor, spec.name)
 
         if regime == ON_AND_ON_OFF:
             on_and_on_off_hits += 1
+            on_and_on_off_params.append(json.dumps(test_params.to_dict()))
         elif regime == ON:
             on_hits += 1
+            on_params.append(json.dumps(test_params.to_dict()))
         elif regime == ON_OFF:
             on_off_hits += 1
 
@@ -75,10 +98,12 @@ def simulate_one_spec(args:tuple[
         "on_off_hits": on_off_hits,
         "on_hits": on_hits,
         "samples": n_samples,
+        "on_params":on_params,
+        "on_and_on_off_params": on_and_on_off_params,
     }
 
 def screen_one_pair_dual_robustness(
-    circuit_constructor: Callable[[BaseParams], PairCircuit],
+    circuit_constructor: tuple[Type[PairCircuit], CellType,CellType],
     enumerator: TopologyEnumerator,
     parameters_sampler: Callable[[BaseParams], BaseParams],
     n_samples: int = 5,
@@ -121,8 +146,8 @@ def get_mismatched_topologies_simulated_results_to_theoretical(simulated_results
         topology_name = topology["spec"]["name"]
         params = enumerator.name_to_params_dict(topology_name)
         # if not ((params["b22"] > 0 and params["a12"] > 0) or ( params["b22"] > 0 and params["theta"] == -1)):
+        # if ( params["b22"] > 0 and params["theta"] == -1 and not params["a12"] > 0):
         if True:
-
             theoretical_topology_regime = topology["spec"]['regime']
             simulated_topology_regime = new_topologies_categorization[topology_name]
             theoretical_regime = topology["spec"]['regime']
@@ -140,6 +165,7 @@ def get_mismatched_topologies_simulated_results_to_theoretical(simulated_results
 
     print(mismatch_count)
     # for regime in enumerate(regimes):
+
     print(f"total mislabeled topologies - {total_mislabeled} / {len(THEORETICAL_TOPOLOGIES)}")
     return mismatches
 
@@ -159,64 +185,71 @@ def filters_to_filename(filters: dict|None) -> str:
     return '_'.join(parts)
 def main(n_samples, link):
     today_plots_folder = get_plot_folder()
-    circuit_constructor, enumerator, parameters_sampler, draw_circuit_network_fn = CATALOG[link]()
+    # for capacities in [(1.0,1.0),(1.0,np.inf),(np.inf,np.inf)]:
+    for capacities in [(1.0,np.inf)]:
+        cc1,cc2 = capacities
 
-    print(f"Screening pair {link} across 144 topologies ({n_samples} samples each) ...")
-    print("This will take a few minutes. Computing...")
+        circuit_constructor, enumerator, parameters_sampler, draw_circuit_network_fn = CATALOG[link](cc1,cc2)
 
-    results_file_name = f"{today_plots_folder}/topology_screen_results_n_{n_samples}_{link}.json"
-    # results = screen_one_pair_dual_robustness(circuit_constructor, enumerator, parameters_sampler, n_samples, with_pool=False)
-    # with open(results_file_name, "w") as outfile:
-    #     json.dump(results, outfile, indent=4)
-    # print("Screening complete. Drawing the 12x12 visual matrix...")
-    filters = None
-    filters = {
-        'b22': '>0',
-        'a12': '>0',
-    }
-    with open(results_file_name, "r") as infile:
-        results = enumerator.sort_results(json.load(infile))
-        # results = [result for result in results if result['spec']['descriptor']['b22'] > 0 and result['spec']['descriptor']['a12'] > 0]
+        print(f"Screening pair {link} across 144 topologies ({n_samples} samples each) for carrying capacities = {cc1,cc2}...")
+        print("This will take a few minutes. Computing...")
 
-        # results = [result for result in results if result not in enumerator.filter_results(results, filters)]
-        print()
-
-
-
-    # 1. Plot and save simulated topology
-    mismatches = None
-    if link =="SS":
-        mismatches = get_mismatched_topologies_simulated_results_to_theoretical(results, enumerator)
-    results = [result for result in results if result['spec']['name'] in mismatches.keys()]
-    fig_sim = plot_simulated_topology_grid(results, enumerator, draw_circuit_network_fn, n_samples)
-    fig_filename_sim = f"{today_plots_folder}/simulated_topology_{len(results)}_grid_nx_{link}_{filters_to_filename(filters)}.pdf"
-
-    # Save explicitly using the specific figure object
-    fig_sim.savefig(fig_filename_sim, bbox_inches='tight')
-    print(f"\nsimulated Grid saved to: {fig_filename_sim}")
-
-    # 2. Plot and save theoretical topology
-    if link =="SS":
-        # theoretical_filtered  = [result for result in THEORETICAL_TOPOLOGIES if result not in enumerator.filter_results(THEORETICAL_TOPOLOGIES, filters)]
-        theoretical_filtered = [result for result in THEORETICAL_TOPOLOGIES if result['spec']['name'] in mismatches.keys()]
+        results_file_name = f"{today_plots_folder}/topology_screen_results_n_{n_samples}_{link}_cc1_{cc1}_cc2_{cc2}_base.json"
+        # results = screen_one_pair_dual_robustness(circuit_constructor, enumerator, parameters_sampler, n_samples, with_pool=True)
+        # with open(results_file_name, "w") as outfile:
+        #     json.dump(results, outfile, indent=4)
+        # print("Screening complete. Drawing the 12x12 visual matrix...")
+        filters = None
         # filters = {
         #     'b22': '>0',
-        #     'theta': -1,
+        #     'a12': '>0',
         # }
-        # theoretical_filtered = [result for result in THEORETICAL_TOPOLOGIES if result in enumerator.filter_results(THEORETICAL_TOPOLOGIES, filters)]
-        fig_theo = plot_theoretical_topology_grid(theoretical_filtered, enumerator=enumerator,
-                                                  draw_circuit_network=draw_circuit_network_fn, n_samples=n_samples)
-        fig_filename_theo = f"{today_plots_folder}/theoretical_topology_{len(theoretical_filtered)}_grid_nx_{link}_{filters_to_filename(filters)}.pdf"
+        with open(results_file_name, "r") as infile:
+            results = json.load(infile)
+            # results = [result for result in results if result['spec']['descriptor']['b22'] > 0 and result['spec']['descriptor']['a12'] > 0]
+
+            # results = [result for result in results if result not in enumerator.filter_results(results, filters)]
+            print()
+
+
+
+        # 1. Plot and save simulated topology
+
+        mismatches = None
+        is_similar_to_theoretical = link =="SS" and cc1 == 1.0 and cc2 == np.inf
+        if is_similar_to_theoretical:
+            mismatches = get_mismatched_topologies_simulated_results_to_theoretical(results, enumerator)
+            # results = [result for result in results if result['spec']['name'] in mismatches.keys()]
+        analyze_stable_params(results,enumerator)
+        fig_sim = plot_simulated_topology_grid(results, enumerator, draw_circuit_network_fn, n_samples)
+        fig_filename_sim = f"{today_plots_folder}/simulated_topology_{len(results)}_grid_nx_{link}_{filters_to_filename(filters)}_cc1_{cc1}_cc2_{cc2}.pdf"
 
         # Save explicitly using the specific figure object
-        fig_theo.savefig(fig_filename_theo, bbox_inches='tight')
-        print(f"\ntheoretical Grid saved to: {fig_filename_theo}")
+        fig_sim.savefig(fig_filename_sim, bbox_inches='tight')
+        print(f"\nsimulated Grid saved to: {fig_filename_sim}")
 
+        # 2. Plot and save theoretical topology
+        if is_similar_to_theoretical:
+            # theoretical_filtered  = [result for result in THEORETICAL_TOPOLOGIES if result not in enumerator.filter_results(THEORETICAL_TOPOLOGIES, filters)]
+            theoretical_filtered = [result for result in THEORETICAL_TOPOLOGIES if result['spec']['name'] in mismatches.keys()]
+            # filters = {
+            #     'b22': '>0',
+            #     'theta': -1,
+            # }
+            # theoretical_filtered = [result for result in THEORETICAL_TOPOLOGIES if result in enumerator.filter_results(THEORETICAL_TOPOLOGIES, filters)]
+            fig_theo = plot_theoretical_topology_grid(theoretical_filtered, enumerator=enumerator,
+                                                      draw_circuit_network=draw_circuit_network_fn, n_samples=n_samples)
+            fig_filename_theo = f"{today_plots_folder}/theoretical_topology_{len(theoretical_filtered)}_grid_nx_{link}_{filters_to_filename(filters)}.pdf"
 
+            # Save explicitly using the specific figure object
+            fig_theo.savefig(fig_filename_theo, bbox_inches='tight')
+            print(f"\ntheoretical Grid saved to: {fig_filename_theo}")
 
 def plot_single_topology_simulations(n_samples:int, link:str, topology_name:str):
     # today_plots_folder = get_plot_folder()
-    circuit_constructor, enumerator, parameters_sampler, draw_circuit_network_fn = CATALOG[link]()
+    c1= 1
+    c2 = np.inf
+    circuit_constructor, enumerator, parameters_sampler, draw_circuit_network_fn = CATALOG[link](c1,c2)
     # results_file_name = f"{today_plots_folder}/topology_screen_results_n_{n_samples}_{link}.json"
     # with open(results_file_name, "r") as infile:
     #     results = json.load(infile)
@@ -226,11 +259,86 @@ def plot_single_topology_simulations(n_samples:int, link:str, topology_name:str)
 
     print(result)
 
+def get_grid_with_given_params():
+
+    params = AdlerParams(omega=0, theta=0, alpha21=0.0, alpha12=6.335761215405107, beta12=7.562347666430504,
+                beta11=6.039423018255569, beta22=0.27147512601244644, mu=1.0, lam1=3.255309262004694,
+                lam2=5.666772096742802),
+    today_plots_folder = get_plot_folder()
+
+    cc1, cc2 = (1.0,np.inf)
+
+    circuit_constructor, enumerator, parameters_sampler, draw_circuit_network_fn = CATALOG[link](cc1, cc2)
+
+    specs = list(enumerator.enumerate_topologies())
+
+    results = [{'spec': {"name":spec.name,
+        "regime":run_simulation(spec.params, plot_simulations=True,circuit_constructor=circuit_constructor, topology_name=spec.name)
+        }}
+        for spec in specs
+    ]
+
+    fig_sim = plot_theoretical_topology_grid(results, enumerator, draw_circuit_network_fn, n_samples)
+    fig_filename_sim = f"{today_plots_folder}/simulated_topology_{len(results)}_grid_nx_{link}_params_{json.dumps(baseParams.to_dict())}.pdf"
+
+    # Save explicitly using the specific figure object
+    fig_sim.savefig(fig_filename_sim, bbox_inches='tight')
+    print(f"\nsimulated Grid saved to: {fig_filename_sim}")
+
+def plot_single_topology_simulations_params(link:str, topology_name:str, params):
+    c1= 1
+    c2 = np.inf
+    circuit_constructor, enumerator, parameters_sampler, draw_circuit_network_fn = CATALOG[link](c1,c2)
+
+    plot_simulations = True
+    regime = run_simulation(params, plot_simulations=plot_simulations, circuit_constructor=circuit_constructor, topology_name=topology_name)
+def analyze_stable_params(simulated_results, enumerator:TopologyEnumerator):
+    on_denominators = []
+    on_and_on_off_denominators = []
+
+    for result in simulated_results:
+        topology_name = result["spec"]["name"]
+        descriptor = result["spec"]["descriptor"]
+
+        if descriptor["b22"] >0 and descriptor["a12"] > 0:
+            # print("stability analysis for topologies with b22>0 and a12 > 0")
+            # print(f"name - {topology_name}")
+            if len(result["on_params"])>0 or len(result["on_and_on_off_params"]) > 0:
+                if len(result["on_params"])>0:
+                    # print("params for which the topology has on stable point:")
+                    for params_str in result["on_params"]:
+                        params = json.loads(params_str)
+                        denominator= params["alpha12"]-params["beta22"]*params["lam2"]
+                        on_denominators.append(denominator)
+                        if denominator<0:
+                            # plot_single_topology_simulations_params(link,topology_name, AdlerParams(**params))
+                            print(f"on stable for params  {params}, denominator = {denominator}")
+                if len(result["on_and_on_off_params"]) > 0:
+                    # print("params for which the topology has on and on-off stable points:")
+                    for params_str in result["on_and_on_off_params"]:
+                        params = json.loads(params_str)
+                        denominator = params["alpha12"] - params["beta22"] * params["lam2"]
+                        on_and_on_off_denominators.append(denominator)
+                        if denominator < 0:
+                            # plot_single_topology_simulations_params(link,topology_name, AdlerParams(**params))
+                            print(f"on and on off stable for params {params}, denominator = {denominator}")
+            # else:
+            #     print("has no stable params")
+    print(on_denominators)
+
+
+    print(np.sum(np.array(on_denominators)>0)/len(on_denominators))
+    print(on_and_on_off_denominators)
+    print(np.sum(np.array(on_and_on_off_denominators)>0)/len(on_and_on_off_denominators))
 
 if __name__ == "__main__":
     n_samples = 100
     link = "SS"
     # link = "LL"
     main(n_samples, link)
+    # get_grid_with_given_params()
     # plot_single_topology_simulations(n_samples, link,OBSERVED_MF_TOPOLOGY)
     # plot_single_topology_simulations(n_samples, link, "w0_t0_a121_a210_b111_b221")
+    # plot_single_topology_simulations(n_samples, link, "w+1_t0_a12s0_a21s0_a12x0_a21x1")
+    # plot_single_topology_simulations(n_samples, link, "w0_t-1_a121_a210_b111_b221")
+    # plot_single_topology_simulations_params( link, "w0_t0_a121_a210_b111_b221")

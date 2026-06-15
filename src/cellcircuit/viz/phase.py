@@ -83,7 +83,7 @@ def phase_portrait(
     ax.set_xlabel("x1")
     ax.set_ylabel("x2")
     if title:
-        ax.set_title(title)
+        ax.set_title(title, size=5)
     return ax
 
 
@@ -133,7 +133,7 @@ def mark_fixed_points(ax, reports: Iterable) -> None:
         ax.scatter([p[0]], [p[1]], zorder=10, **style)
 
 
-def plot_phase_diagram(circuit, title=""):
+def plot_phase_diagram(circuit, title="", x1_range = (-0.02, 1.0), x2_range=(-0.05, 3.0)):
 
     # 2. Wrap the class RHS method for the streamplot
     def field_fn(x1, x2):
@@ -141,8 +141,8 @@ def plot_phase_diagram(circuit, title=""):
 
     ax = phase_portrait(
         field_fn,
-        x1_range=(-0.02, 1.0),
-        x2_range=(-0.05, 3.0),
+        x1_range=x1_range,
+        x2_range=x2_range,
         n=35,
         title=title,
     )
@@ -163,3 +163,103 @@ def plot_phase_diagram(circuit, title=""):
         )
         overlay_trajectory(ax, t, x1, x2, color=color)
     return ax
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

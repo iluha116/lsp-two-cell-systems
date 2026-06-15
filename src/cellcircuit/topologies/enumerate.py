@@ -213,7 +213,7 @@ class SSEnumerator(TopologyEnumerator):
             alpha21=_sign(base.alpha21, a21),
             alpha12=_sign(base.alpha12, a12),
             beta11=_sign(base.beta11, b11),
-            beta22=_sign(base.beta11, b22),  # Assuming base.beta11 scales both
+            beta22=_sign(base.beta22, b22),
             mu=base.mu, lam1=base.lam1, lam2=base.lam2,
         )
         name = f"w{_signed_name(omega)}_t{_signed_name(theta)}_a12{a12}_a21{a21}_b11{b11}_b22{b22}"

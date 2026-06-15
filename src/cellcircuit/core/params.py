@@ -53,7 +53,7 @@ class AdlerParams(BaseParams):
     alpha12: float = 1.0
     beta12: float = 3.4
     beta11: float = 6.8
-    beta22: float = 0.0
+    beta22: float = 6.8
     mu: float = 1.0
     lam1: float = 3.7
     lam2: float = 2.2
@@ -199,6 +199,7 @@ def sample_plausible_SS_parameters(topology_params: AdlerParams) -> AdlerParams:
         # beta: 0.1 to 10
         beta12=randomize_magnitude(topology_params.beta12, -1.0, 1.0),
         beta11=randomize_magnitude(topology_params.beta11, -1.0, 1.0),
+        beta22=randomize_magnitude(topology_params.beta22, -1.0, 1.0),
         mu=1.0,
         # lam: 2 to 10 (always non-zero structurally)
         lam1=np.random.uniform(2.0, 10.0),
