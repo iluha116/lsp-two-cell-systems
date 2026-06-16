@@ -11,12 +11,13 @@ which topologies lead to stable phase diagrams across the cell-type pairs.
 import json
 from dataclasses import asdict
 from multiprocessing import Pool, cpu_count
-from typing import Callable, Type, Optional
+from typing import Callable, Type, Optional, List, Any
 
 import numpy as np
 
 from _common import get_plot_folder
-from analysis.stability import ON_AND_ON_OFF, ON, ON_OFF, UNSTABLE, RegimeType, ERROR
+from analysis.stability import ON_AND_ON_OFF, ON, ON_OFF, UNSTABLE, RegimeType, ERROR, StabilityReport, \
+    serialize_report
 from cellcircuit.analysis import find_fixed_points, classify
 from cellcircuit.lsp import CATALOG
 from cellcircuit.lsp import PairCircuit,CellType
@@ -34,13 +35,13 @@ try:
 except ImportError:
     from typing_extensions import TypeAlias # For Python 3.9 and older
 
-def run_simulation(params:BaseParams, plot_simulations:bool,circuit_constructor:tuple[Type[PairCircuit], CellType,CellType], topology_name:str) -> RegimeType:
+def run_simulation(params:BaseParams, plot_simulations:bool,circuit_constructor:tuple[Type[PairCircuit], CellType,CellType], topology_name:str) -> tuple[RegimeType,list[StabilityReport]]:
     cell_circuit_class, c1, c2 = circuit_constructor
     c1.lam=params.lam1
     c2.lam=params.lam2
     circuit = cell_circuit_class(c1, c2, params)
-    x1_range = (-0.1, 4)
-    x2_range = (-0.1, 4)
+    x1_range = (-0.1, 2)
+    x2_range = (-0.1, 25)
     if plot_simulations:
         params_rounded = {
             k[:1] + k[-2:]: round(v, 2) if isinstance(v, float) else v
@@ -59,11 +60,12 @@ def run_simulation(params:BaseParams, plot_simulations:bool,circuit_constructor:
         _reports, regime = classify(circuit.rhs, fps)
     except Exception:
         regime = ERROR
+        _reports = []
     # if regime == ON_AND_ON_OFF:
     #     params_str = (f"AdlerParams(omega={params.omega}, theta={params.theta}, alpha21={params.alpha21},"
     #                   f" alpha12={params.alpha12}, beta12={params.beta12}, beta11={params.beta11}, beta22={params.beta22}, mu={params.mu}, lam1={params.lam1},lam2={params.lam2})")
     #     print(params_str)
-    return  regime
+    return  regime, _reports
 def simulate_one_spec(args:tuple[
     TopologySpec,
     tuple[Type[PairCircuit], CellType,CellType],
@@ -81,17 +83,17 @@ def simulate_one_spec(args:tuple[
 
     for _ in range(n_samples):
         test_params = parameters_sampler(spec.params)
-        regime = run_simulation(test_params, plot_simulations,circuit_constructor, spec.name)
-
+        regime,reports = run_simulation(test_params, plot_simulations,circuit_constructor, spec.name)
+        serialized_reports = [serialize_report(report) for report in reports]
+        result_to_save = {"params":json.dumps(test_params.to_dict()), "points":json.dumps(serialized_reports)}
         if regime == ON_AND_ON_OFF:
             on_and_on_off_hits += 1
-            on_and_on_off_params.append(json.dumps(test_params.to_dict()))
+            on_and_on_off_params.append(result_to_save)
         elif regime == ON:
             on_hits += 1
-            on_params.append(json.dumps(test_params.to_dict()))
+            on_params.append(result_to_save)
         elif regime == ON_OFF:
             on_off_hits += 1
-
     return {
         "spec": asdict(spec),
         "on_and_on_off_hits": on_and_on_off_hits,
@@ -195,10 +197,10 @@ def main(n_samples, link):
         print("This will take a few minutes. Computing...")
 
         results_file_name = f"{today_plots_folder}/topology_screen_results_n_{n_samples}_{link}_cc1_{cc1}_cc2_{cc2}_base.json"
-        # results = screen_one_pair_dual_robustness(circuit_constructor, enumerator, parameters_sampler, n_samples, with_pool=True)
-        # with open(results_file_name, "w") as outfile:
-        #     json.dump(results, outfile, indent=4)
-        # print("Screening complete. Drawing the 12x12 visual matrix...")
+        results = screen_one_pair_dual_robustness(circuit_constructor, enumerator, parameters_sampler, n_samples, with_pool=True)
+        with open(results_file_name, "w") as outfile:
+            json.dump(results, outfile, indent=4)
+        print("Screening complete. Drawing the 12x12 visual matrix...")
         filters = None
         # filters = {
         #     'b22': '>0',
@@ -247,7 +249,7 @@ def main(n_samples, link):
 
 def plot_single_topology_simulations(n_samples:int, link:str, topology_name:str):
     # today_plots_folder = get_plot_folder()
-    c1= 1
+    c1= np.inf
     c2 = np.inf
     circuit_constructor, enumerator, parameters_sampler, draw_circuit_network_fn = CATALOG[link](c1,c2)
     # results_file_name = f"{today_plots_folder}/topology_screen_results_n_{n_samples}_{link}.json"
@@ -333,8 +335,8 @@ def analyze_stable_params(simulated_results, enumerator:TopologyEnumerator):
 
 if __name__ == "__main__":
     n_samples = 100
-    link = "SS"
-    # link = "LL"
+    # link = "SS"
+    link = "LL"
     main(n_samples, link)
     # get_grid_with_given_params()
     # plot_single_topology_simulations(n_samples, link,OBSERVED_MF_TOPOLOGY)

@@ -47,6 +47,34 @@ class StabilityReport:
     label: StabilityLabel
     location: str   # "origin" | "axis" | "interior"
 
+def serialize_report(report: StabilityReport) -> dict:
+    """Converts a StabilityReport into a 100% JSON-safe dictionary."""
+    return {
+        "point": report.point.tolist(),
+        "eigenvalues": {
+            "real": report.eigenvalues.real.tolist(),
+            "imag": report.eigenvalues.imag.tolist()
+        },
+        "label": report.label.value, # Extracts the string from the Enum
+        "location": report.location
+    }
+
+def deserialize_report(data: dict) -> StabilityReport:
+    """Reconstructs a StabilityReport from a parsed JSON dictionary."""
+    # Recombine the real and imaginary parts into a complex128 array
+    real_part = np.array(data["eigenvalues"]["real"], dtype=np.float64)
+    imag_part = np.array(data["eigenvalues"]["imag"], dtype=np.float64)
+    complex_eigs = real_part + 1j * imag_part
+
+    return StabilityReport(
+        point=np.array(data["point"], dtype=np.float64),
+        eigenvalues=complex_eigs,
+        label=StabilityLabel(data["label"]), # Rebuilds the Enum
+        location=data["location"]
+    )
+
+
+
 
 def jacobian(
     rhs: Callable,
