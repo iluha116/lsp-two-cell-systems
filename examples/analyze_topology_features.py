@@ -33,8 +33,8 @@ RESULTS_PATH = (
     PROJECT_ROOT
     / "examples"
     / "plots"
-    / "2026-06-11"
-    / "topology_screen_results_n_100_SS.json"
+    / "2026-06-15"
+    / "topology_screen_results_n_100_SS_cc1_1.0_cc2_inf_base.json"
 )
 
 # The six parameters that define each topology.
@@ -450,10 +450,10 @@ def main():
     print_candidate_conclusions(rows)
     analyze_green_vs_blue(rows)
 
-    ## filter example
-    filter_topologies_by_edge_type(rows, "autocrine")
-    filter_topologies_by_edge_type(rows, "internalization")
-    filter_topologies_by_edge_type(rows, "negative_cross")
+    # ## filter example
+    # filter_topologies_by_edge_type(rows, "autocrine")
+    # filter_topologies_by_edge_type(rows, "internalization")
+    # filter_topologies_by_edge_type(rows, "negative_cross")
 
 
 if __name__ == "__main__":

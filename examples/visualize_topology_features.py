@@ -16,8 +16,8 @@ RESULTS_PATH = (
     PROJECT_ROOT
     / "examples"
     / "plots"
-    / "2026-06-11"
-    / "topology_screen_results_n_100_SS.json"
+    / "2026-06-15"
+    / "topology_screen_results_n_100_SS_cc1_1.0_cc2_inf_base.json"
 )
 
 OUTPUT_DIR = PROJECT_ROOT / "examples" / "plots" / "feature_analysis"
