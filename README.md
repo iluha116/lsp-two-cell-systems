@@ -23,7 +23,7 @@ By mathematically analyzing these six interaction combinations,
 we hope to discover which specific feedback circuits for each of combinations  are necessary to keep complex tissues healthy.
 
 The equations are:
-Cell Dynamics Equations
+## Cell Dynamics Equations
 $$\frac{dX_{1}}{dt}=X_{1}\left(\lambda_{1}h(C_{21})\left(1-\frac{X_{1}}{K}\right)-\mu_{1}\right)$$
 $$\frac{dX_{2}}{dt}=X_{2}(\lambda_{2}h(C_{12})-\mu_{2})$$
 Growth Factor Dynamics Equations
@@ -46,10 +46,11 @@ Concentration of cell type 1 (Fibroblasts, FB).
 - $k_{12}$: Halfway binding affinity point for the cross-regulation/inhibitory effect of CSF1.
 - $h(C_{ij})$: Michaelis-Menten-like function representing ligand-receptor binding affinity, defined textually as:
   $$h(C_{ij})=\frac{C_{ij}}{C_{ij}+k_{ij}}$$Where $k_{ij}$ is the halfway binding affinity effect point 
-2. Generalized Framework for All 144 Topologies of S-S To analytically screen all 144 potential structural topologies of two-cell interactions, the growth factor equations were generalized using interaction signs. The cell dynamics remain equivalent to the primary equations.
+### Generalized Framework for All 144 Topologies of S-S
+We do it to analytically screen all 144 potential structural topologies of two-cell interactions, the growth factor equations were generalized using interaction signs. The cell dynamics remain equivalent to the primary equations.
 $$\frac{dC_{12}}{dt}=\beta_{12}X_{1}\left(1-\frac{1}{2}\theta(1+\theta)+\theta h(C_{21})\right)+\beta_{22}X_{2}-\alpha_{12}X_{2}h(C_{12})-\gamma C_{12}$$
 $$\frac{dC_{21}}{dt}=\beta_{21}X_{2}\left(1-\frac{1}{2}\omega(1+\omega)+\omega h(C_{12})\right)+\beta_{11}X_{1}-\alpha_{21}X_{1}h(C_{21})-\gamma C_{21}$$
-3. Labile-labile:
+## Labile-labile:
 $$\frac{dS}{dt}=0$$
 $$\frac{dX_{1}}{dt}=S\cdot\lambda_{1}\cdot h(C_{21})-X_1\cdot\mu_{1}$$
 $$\frac{dX_{2}}{dt}=S\cdot\lambda_{2}\cdot h(C_{12})-X_2\cdot\mu_{2}$$
@@ -57,6 +58,14 @@ $$\frac{dX_{2}}{dt}=S\cdot\lambda_{2}\cdot h(C_{12})-X_2\cdot\mu_{2}$$
 In our system S is a constant number of cells. And the cytokines are: 
 $$\frac{dC_{12}}{dt}=\beta_{12}X_{1}\left(1-\frac{1}{2}\theta(1+\theta)+\theta h(C_{21})\right)-h(C_{12})\cdot(\alpha_{12}\cdot S+\alpha'{12}\cdot X{2})-\gamma C_{12}$$
 $$\frac{dC_{21}}{dt}=\beta_{21}X_{2}\left(1-\frac{1}{2}\omega(1+\omega)+\omega h(C_{12})\right)-h(C_{21})\cdot(\alpha_{21}\cdot S+\alpha'{21}\cdot X{1})-\gamma C_{21}$$
+## Extended Labile-Labile including autoregulation and inhibition by target cytokines:
+1. $F_\epsilon(C) = 1 - \frac{1}{2}\epsilon(1+\epsilon) + \epsilon \cdot h(C)$.
+$$\frac{dX_{1}}{dt}=S\cdot\lambda_{1}\cdot F_{\epsilon_1}(C_{21})-X_1\cdot\mu_{1}$$
+$$\frac{dX_{2}}{dt}=S\cdot\lambda_{2}\cdot F_{\epsilon_2}(C_{12})-X_2\cdot\mu_{2}$$If $\epsilon = 1$: $F_1(C) = \frac{C}{1+C}$. The cytokine induces differentiation (Requires signal to grow).If $\epsilon = -1$: $F_{-1}(C) = 1 - \frac{C}{1+C} = \frac{1}{1+C}$. The cytokine represses differentiation (Constitutive growth that shrinks when the signal arrives).
+2. Cytokine Dynamics (Autocrine Expansion):
+We  add the $\beta_{11}X_1$ and $\beta_{22}X_2$ terms as linear autocrine secretion, exactly as they appear in the S-S equations:
+$$\frac{dC_{12}}{dt}=\beta_{12}X_{1}F_\theta(C_{21}) + \mathbf{\beta_{22}X_2} -h(C_{12})\cdot(\alpha_{12} S+\alpha'_{12} X_{2})-\gamma C_{12}$$
+$$\frac{dC_{21}}{dt}=\beta_{21}X_{2}F_\omega(C_{12}) + \mathbf{\beta_{11}X_1} -h(C_{21})\cdot(\alpha_{21} S+\alpha'_{21} X_{1})-\gamma C_{21}$$
 
 Let's define our dimensionless variables (denoted by the tilde):
 - Time: $\tilde{t} = \mu_1 t$
@@ -71,6 +80,13 @@ Now, substitute the scaling into the Cytokine equations and divide out $\gamma k
 
 Setting them to Quasi-Steady-State ($0$), we get:$$0 = \tilde{\beta}_{12}\tilde{X}_1\left(1-\frac{1}{2}\theta(1+\theta)+\theta \frac{\tilde{C}_{21}}{1+\tilde{C}_{21}}\right) - \left( \tilde{\alpha}_{12} + \tilde{\alpha}'_{12}\tilde{X}_2 \right) \frac{\tilde{C}_{12}}{1+\tilde{C}_{12}} - \tilde{C}_{12}$$$$0 = \tilde{\beta}_{21}\tilde{X}_2\left(1-\frac{1}{2}\omega(1+\omega)+\omega \frac{\tilde{C}_{12}}{1+\tilde{C}_{12}}\right) - \left( \tilde{\alpha}_{21} + \tilde{\alpha}'_{21}\tilde{X}_1 \right) \frac{\tilde{C}_{21}}{1+\tilde{C}_{21}} - \tilde{C}_{21}$$Notice what happened to the dimensionless parameters:
 - Secretion: $\tilde{\beta}_{12} = \frac{\beta_{12} S}{\gamma k_{12}}$ and $\tilde{\beta}_{21} = \frac{\beta_{21} S}{\gamma k_{21}}$ (Because we scaled $X_2$ by $S$ instead of $\beta_{21}$, $\tilde{\beta}_{21}$ survives and remains symmetric!)Stem Cell Sink: $\tilde{\alpha}_{12} = \frac{\alpha_{12} S}{\gamma k_{12}}$Differentiated Sink: $\tilde{\alpha}'_{12} = \frac{\alpha'_{12} S}{\gamma k_{12}}$
+## Permanent - Permanent
+$$\frac{dX_1}{dt} = - \delta_1 \cdot \left( \frac{K_1}{K_1 + C_{21}} \right) \cdot X_1$$
+$$\frac{dX_2}{dt} = - \delta_2 \cdot \left( \frac{K_2}{K_2 + C_{12}} \right) \cdot X_2$$
+The cytokine equations are identical to the Stable-Stable circuit- 
+$$\frac{dC_{12}}{dt} = \beta_{12}X_1 \cdot F_\theta(C_{21}) + \beta_{22}X_2 - \alpha_{12}X_2 \cdot h(C_{12}) - \gamma C_{12}$$
+$$\frac{dC_{21}}{dt} = \beta_{21}X_2 \cdot F_\omega(C_{12}) + \beta_{11}X_1 - \alpha_{21}X_1 \cdot h(C_{21}) - \gamma C_{21}$$(Where $h(C) = \frac{C}{1+C}$ and $F_\theta(C) = 1 - \frac{1}{2}\theta(1+\theta) + \theta h(C)$)
+
 ## Install
 
 ```bash

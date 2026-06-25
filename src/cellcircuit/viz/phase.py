@@ -83,7 +83,7 @@ def phase_portrait(
     ax.set_xlabel("x1")
     ax.set_ylabel("x2")
     if title:
-        ax.set_title(title, size=5)
+        ax.set_title(title, size=10)
     return ax
 
 
@@ -167,7 +167,45 @@ def plot_phase_diagram(circuit, title="", x1_range = (-0.02, 1.0), x2_range=(-0.
 
 
 
+def plot_nullclines(
+    ax,
+    circuit,
+    *,
+    x1_range=(0, 1),
+    x2_range=(0, 3),
+    n=300,
+):
+    x1 = np.linspace(*x1_range, n)
+    x2 = np.linspace(*x2_range, n)
 
+    X1, X2 = np.meshgrid(x1, x2)
+
+    DX1 = np.zeros_like(X1)
+    DX2 = np.zeros_like(X2)
+
+    for i in range(n):
+        for j in range(n):
+            dx = circuit.rhs(0.0, (X1[i, j], X2[i, j]))
+            DX1[i, j] = dx[0]
+            DX2[i, j] = dx[1]
+
+    # dX1/dt = 0
+    ax.contour(
+        X1, X2, DX1,
+        levels=[0],
+        colors="red",
+        linewidths=2,
+    )
+
+    # dX2/dt = 0
+    ax.contour(
+        X1, X2, DX2,
+        levels=[0],
+        colors="blue",
+        linewidths=2,
+    )
+
+    return ax
 
 
 

@@ -108,8 +108,8 @@ def draw_SS_circuit_network(ax, result, bg_color, alpha, enumerator:TopologyEnum
     pos = {
         "X1": (-0.4, 0.0),
         "X2": (0.4, 0.0),
-        "C12":(0, -0.4),
-        "C21": (0, 0.4),
+        "C12":(0, -0.5),
+        "C21": (0, 0.5),
         "K": (-1, 0.0)
     }
 
@@ -155,6 +155,7 @@ def draw_SS_circuit_network(ax, result, bg_color, alpha, enumerator:TopologyEnum
         # node_color=["salmon", "lightblue"],
         node_size=[600,600,250,250],
         edgecolors="black",
+        node_color="white",
         ax=ax
     )
 
@@ -181,7 +182,7 @@ def draw_SS_circuit_network(ax, result, bg_color, alpha, enumerator:TopologyEnum
             arrowstyle=style,
             min_source_margin=10,
             min_target_margin=13,
-            width=1.5,
+            width=3,
             connectionstyle=connection_style,
             ax=ax
         )
@@ -292,7 +293,7 @@ def draw_LL_circuit_network(ax, result, bg_color, alpha, enumerator:TopologyEnum
 
 
 def configure_results_figure(topologies):
-    rows = int(np.sqrt(len(topologies)))
+    rows = int(np.sqrt(len(topologies)))+2
     columns = int(np.ceil(len(topologies) / rows))
     fig, axes = plt.subplots(rows, columns, figsize=(26, 26))
     fig.subplots_adjust(wspace=0.1, hspace=0.1)

@@ -82,6 +82,13 @@ class LLParams(BaseParams):
     lam1: float = 4.0
     lam2: float = 4.0
 
+class LLExtendedParams(LLParams):
+    """Dimensionless parameters for the Labile-Labile Stem Cell Circuit."""
+    epsilon1: float = 1.0  # +1 (Induces S->X1) or -1 (Represses S->X1)
+    epsilon2: float = 1.0  # +1 (Induces S->X2) or -1 (Represses S->X2)
+
+    beta11: float = 0.0  # Autocrine for X1
+    beta22: float = 0.0  # Autocrine for X2
 
 @dataclass
 class ZhouParams:
